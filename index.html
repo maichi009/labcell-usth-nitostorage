@@ -111,6 +111,7 @@ dialog input:focus-visible{outline:3px solid #7aa7ff}
 .addstock.t-mint{background:#d8f1e4;border-color:#b9e2cd}
 .addstock.t-butter{background:#fff0c4;border-color:#f2dc95}
 .addstock.t-sand{background:#f4e4d4;border-color:#e6cdb4}
+.addstock.t-rose{background:#f9dce8;border-color:#efc0d4}
 .addstock[class*='t-']:hover{filter:brightness(.96)}
 .addstock:hover{transform:translateY(-2px)}
 dialog{max-height:92vh}
@@ -401,8 +402,9 @@ textarea::placeholder{color:#b9b4c4}
       <button class="addstock t-sky" onclick="startTake()">− Take out</button>
       <button class="addstock t-lav" onclick="openLog()">Tracking log</button>
       <button class="addstock t-mint" onclick="openStats()">Statistics</button>
-      <button class="addstock t-butter" onclick="openImport()">Import data</button>
+      <button class="addstock t-butter" id="btnImport" onclick="openImport()" hidden>Import data</button>
       <button class="addstock t-sand" onclick="exportData()">Export data</button>
+      <button class="addstock t-rose" id="btnMembers" onclick="openMembers()" hidden>Manage members</button>
       <input type="file" id="importFile" accept=".xlsx,.csv,.json,application/json" hidden>
       <div class="searchbox">
         <input id="q" type="search" placeholder="Search: name, passage, stored by, date, notes…" autocomplete="off" aria-label="Search cells">
@@ -990,12 +992,13 @@ function saveTable(kind, base, head, rows, json) {
    ========================================================= */
 function openImport() {
   if (!getUser()) { openLogin(openImport); return; }
+  if (!isAdmin()) { toast('Only admin can import data.'); return; }
   $id('importFile').click();
 }
 $id('importFile').addEventListener('change', async e => {
   const file = e.target.files[0]; e.target.value = '';
   if (!file) return;
-  if (!getUser()) { openLogin(); return; }
+  if (!isAdmin()) { toast('Only admin can import data.'); return; }
   const done = html => { showDlg(html + '<div class="actions"><button id="bOk">Close</button></div>'); $id('bOk').onclick = () => $id('dlg').close(); };
   let arr;
   try {
@@ -1270,8 +1273,17 @@ function drawLogBody() {
 /* =========================================================
    LOGIN (top right) via Firebase Authentication.
    ========================================================= */
+const ADMIN_EMAILS = ['mariamaichi11212000@gmail.com'];
 let currentUser = null;
-const getUser = () => currentUser ? (currentUser.displayName || currentUser.email.split('@')[0]) : '';
+let memberNames = {}; // email (lowercase) -> display name set by admin
+
+const isAdmin = () => !!(currentUser && currentUser.email && ADMIN_EMAILS.includes(currentUser.email.trim().toLowerCase()));
+const getUser = () => {
+  if (!currentUser) return '';
+  const em = (currentUser.email || '').trim().toLowerCase();
+  if (em && memberNames[em]) return memberNames[em];
+  return currentUser.displayName || (em ? em.split('@')[0] : '');
+};
 
 async function authenticate(email, password) {
   const user = await window.fbSignIn(email, password);
@@ -1281,8 +1293,86 @@ async function authenticate(email, password) {
 
 function drawUser() {
   const u = getUser();
-  $id('loginbox').innerHTML = u ? `<span>Hi, <b>${esc(u)}</b></span><button class="loginbtn" onclick="logout()">Logout</button>`
+  const admin = isAdmin();
+  $id('loginbox').innerHTML = u ? `<span>Hi, <b>${esc(u)}</b>${admin ? ' <small style="opacity:.75">(Admin)</small>' : ''}</span><button class="loginbtn" onclick="logout()">Logout</button>`
                                 : `<button class="loginbtn" onclick="openLogin()">Login</button>`;
+  if ($id('btnImport')) $id('btnImport').hidden = !admin;
+  if ($id('btnMembers')) $id('btnMembers').hidden = !admin;
+}
+
+function openMembers() {
+  if (!isAdmin()) { toast('Admin access only.'); return; }
+  const dlg = showDlg(`<h2>Manage members</h2>
+    <p class="note">Assign a display name to each member email. When they log in, the website and tracking log will show this name instead of their email.</p>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;align-items:end;margin-top:8px">
+      <div><label for="m_email" style="margin:0 0 4px">Email *</label><input id="m_email" type="email" placeholder="member@usth.edu.vn"></div>
+      <div><label for="m_name" style="margin:0 0 4px">Display name *</label><input id="m_name" type="text" placeholder="e.g. Mai Chi"></div>
+      <button class="ok" id="bAddMember" style="height:44px;padding:0 16px;border-radius:16px;font-weight:800;border:2px solid var(--primary-line);background:var(--primary)">Save</button>
+    </div>
+    <p class="err" id="mErr"></p>
+    <div id="memberList" style="max-height:260px;overflow:auto;margin-top:6px"></div>
+    <div class="actions"><button id="bCloseMembers">Close</button></div>`);
+  drawMemberList();
+  const saveMember = async () => {
+    const email = $id('m_email').value.trim().toLowerCase();
+    const name = $id('m_name').value.trim();
+    if (!email || !email.includes('@')) { $id('mErr').textContent = 'Please enter a valid email.'; return; }
+    if (!name) { $id('mErr').textContent = 'Please enter a display name.'; return; }
+    $id('mErr').textContent = '';
+    const btn = $id('bAddMember'); btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      await window.fbSaveMember(email, name);
+      $id('m_email').value = '';
+      $id('m_name').value = '';
+      toast('Member name saved.');
+    } catch (err) {
+      $id('mErr').textContent = 'Failed to save: ' + (err.message || 'Check permissions.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Save';
+    }
+  };
+  $id('bAddMember').onclick = saveMember;
+  [$id('m_email'), $id('m_name')].forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') saveMember(); });
+  $id('bCloseMembers').onclick = () => dlg.close();
+}
+
+function drawMemberList() {
+  const box = $id('memberList');
+  if (!box) return;
+  const entries = Object.entries(memberNames).sort((a, b) => a[1].localeCompare(b[1]));
+  if (!entries.length) {
+    box.innerHTML = '<p class="note" style="text-align:center;padding:12px 0">No member names configured yet.</p>';
+    return;
+  }
+  box.innerHTML = entries.map(([email, name]) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)">
+      <div style="min-width:0;overflow:hidden;text-overflow:ellipsis">
+        <b>${esc(name)}</b><br><small style="color:var(--muted)">${esc(email)}</small>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button type="button" data-edit-em="${esc(email)}" style="padding:5px 12px;border-radius:99px;border:1px solid var(--btn-line);background:#fff;font-weight:700;font-size:.82rem">Edit</button>
+        <button type="button" data-del-em="${esc(email)}" style="padding:5px 12px;border-radius:99px;border:1px solid #ffb9b3;background:#ffe0dd;font-weight:700;font-size:.82rem">Delete</button>
+      </div>
+    </div>`).join('');
+  box.querySelectorAll('[data-edit-em]').forEach(btn => {
+    btn.onclick = () => {
+      const em = btn.dataset.editEm;
+      $id('m_email').value = em;
+      $id('m_name').value = memberNames[em] || '';
+      $id('m_name').focus();
+    };
+  });
+  box.querySelectorAll('[data-del-em]').forEach(btn => {
+    btn.onclick = async () => {
+      const em = btn.dataset.delEm;
+      try {
+        await window.fbDeleteMember(em);
+        toast('Member removed.');
+      } catch (err) {
+        toast('Error: ' + (err.message || 'Could not remove.'));
+      }
+    };
+  });
 }
 function openLogin(after) {
   const dlg = showDlg(`<h2>Lab Member Login</h2>
@@ -1448,7 +1538,7 @@ drawUser();
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
   import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-  import { getFirestore, collection, doc, onSnapshot, writeBatch, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+  import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA-84eZy6qrb6jBQxKHtzXFYqff75dHQOM",
@@ -1502,6 +1592,16 @@ drawUser();
     }
   };
 
+  window.fbSaveMember = async (email, name) => {
+    const key = email.trim().toLowerCase();
+    await setDoc(doc(db, 'members', key), { email: key, name: name.trim(), updatedAt: Date.now() });
+  };
+
+  window.fbDeleteMember = async (email) => {
+    const key = email.trim().toLowerCase();
+    await deleteDoc(doc(db, 'members', key));
+  };
+
   onAuthStateChanged(auth, (user) => {
     currentUser = user;
     drawUser();
@@ -1532,6 +1632,22 @@ drawUser();
     if ($id('dlg').open && $id('logBody')) drawLogBody();
   }, (err) => {
     console.error('Log sync error:', err);
+  });
+
+  // Real-time listener for member display names
+  onSnapshot(collection(db, 'members'), (snap) => {
+    const nextMembers = {};
+    snap.forEach(d => {
+      const data = d.data();
+      if (data && data.email && data.name) {
+        nextMembers[data.email.trim().toLowerCase()] = data.name.trim();
+      }
+    });
+    memberNames = nextMembers;
+    drawUser();
+    if ($id('dlg').open && $id('memberList')) drawMemberList();
+  }, (err) => {
+    console.error('Members sync error:', err);
   });
 </script>
 </body>
