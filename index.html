@@ -116,4 +116,1616 @@ dialog input:focus-visible{outline:3px solid #7aa7ff}
 .addstock:hover{transform:translateY(-2px)}
 dialog{max-height:92vh}
 .pk-ranks,.pk-floors{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.pk-ranks button,.pk-floors button{border-radius:999px;padding:6px 14px;font-weight
+.pk-ranks button,.pk-floors button{border-radius:999px;padding:6px 14px;font-weight:800;border:3px solid transparent;background:var(--c,#eee)}
+.pk-ranks button.on,.pk-floors button.on{border-color:var(--d)}
+.pk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:#ffffff99;padding:8px;border-radius:18px}
+.pk-grid button{border-radius:12px;padding:9px 0;font-weight:800;font-size:.95rem;background:var(--c);border:3px solid transparent}
+.pk-grid button.sel{background:var(--d);color:#fff}
+.pk-grid button{min-height:52px;overflow:hidden}
+.pk-grid button.taken{background:#f3eee2;color:var(--ink);cursor:not-allowed;text-align:center;padding:5px 3px}
+.pk-grid button.taken:disabled{color:var(--ink)}
+.pk-grid .pi{display:block;font-size:.72rem;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-grid .pi.nm{font-weight:800}
+.pk-sum{font-size:.88rem;max-height:70px;overflow:auto;background:#fff8e1;border-radius:14px;padding:8px 12px;margin-top:8px}
+.pk-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pk-tools input{width:80px}
+.pk-tools button{border-radius:999px;padding:6px 14px;font-weight:800;background:#fff;border:2px solid var(--btn-line)}
+
+.quick{background:#fff;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.quick .pk-ranks button small{font-weight:600;opacity:.7}
+.pk-grid.home{gap:8px}
+.pk-grid.home button{min-height:74px;padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;overflow:hidden;cursor:pointer;transition:transform .15s}
+.pk-grid.home button:hover{transform:translateY(-3px)}
+.pk-grid.home .pn{font-weight:800;font-size:.9rem}
+.pk-grid.home .pi{font-size:.78rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-grid.home button.free{background:#ffffffcc;border:2px dashed var(--d);color:var(--muted)}
+.pk-grid.home button.used{background:var(--c);color:var(--ink);border:2px solid var(--d)}
+.quick .openpage{margin-top:12px}
+
+.overview{background:#fff;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.overview .pk-ranks small,.overview .pk-floors small{font-weight:600;opacity:.7}
+.pk-grid.ov{gap:8px;cursor:pointer}
+.pk-grid.ov div{transition:transform .15s}
+.pk-grid.ov:hover div{transform:translateY(-1px)}
+.pk-grid.ov div{min-height:64px;border-radius:12px;padding:6px 4px;background:#e7e5ec;color:#a29fae;box-shadow:inset 0 0 0 2px var(--d);font-weight:800;font-size:.95rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.pk-grid.ov div.taken{background:var(--c);color:var(--ink);box-shadow:inset 0 0 0 2px var(--d)}
+.pk-grid.ov .pi{display:block;max-width:100%;font-size:.76rem;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-grid.ov .pi.nm{font-weight:800}
+
+.top{position:relative;z-index:8}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start;margin-top:12px}
+.searchbox{position:relative;flex:1 1 280px;max-width:460px}
+.searchbox input{width:100%;padding:12px 22px;border-radius:999px;border:2px solid #fff;background:#ffffffd8;font:inherit;box-shadow:var(--shadow);color:var(--ink)}
+.searchbox input:focus-visible{outline:3px solid #7aa7ff}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.18);max-height:50vh;overflow:auto;z-index:20;text-align:left}
+.res{display:block;width:100%;text-align:left;background:none;border-radius:0;padding:10px 16px;border-bottom:1px solid var(--line);line-height:1.35;font-size:.95rem}
+.res:hover{background:#fff8e1}
+.res.none{color:var(--muted);cursor:default}
+.where{display:inline-block;background:var(--c);border-radius:99px;padding:0 10px;font-weight:800;font-size:.85rem;margin-top:2px}
+.pos.hl{border-color:#ff6f66;animation:pulse 1.2s 3}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ff6f6655}}
+
+dialog .tk{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--line);font-weight:400;margin:0;cursor:pointer}
+dialog .tk input{width:auto;padding:0;margin-top:5px}
+.logwrap{overflow:auto;max-height:55vh;margin-top:10px;border-radius:14px;border:2px solid var(--line)}
+.logtbl{border-collapse:collapse;font-size:.88rem;width:100%}
+.logtbl th,.logtbl td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.logtbl th{background:#fff8e1;position:sticky;top:0}
+.a-take{color:#2f7fd0;font-weight:800}.a-return{color:#2a9d68;font-weight:800}
+
+.pk-floors small,.pk-ranks small{font-weight:600;opacity:.7}
+.tres{border-radius:14px;border:2px solid var(--line);margin-top:6px;max-height:190px;overflow:auto}
+.pk-grid.tk2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 3px;min-height:60px;line-height:1.2}
+.pk-grid.tk2 button.empty{background:#e7e5ec;color:#a29fae;cursor:not-allowed}
+.pk-grid.tk2 button.used{background:var(--c);color:var(--ink);box-shadow:inset 0 0 0 2px var(--d);cursor:pointer}
+.pk-grid.tk2 button.sel{background:var(--d);color:#fff}
+.pk-grid.tk2 button.hl{outline:3px solid #ff6f66;animation:pulse 1.2s 3}
+.pk-grid.tk2 .pi{display:block;max-width:100%;font-size:.72rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.userbar{margin-top:8px;color:var(--muted);font-size:.95rem}
+.linkbtn{background:none;border:0;color:#3f78d4;font-weight:800;text-decoration:underline;padding:0;cursor:pointer;font:inherit;font-weight:800}
+.takebar{background:#eaf3fd;border:2px solid #bcd7f2;border-radius:var(--radius);padding:10px 18px;margin:0 auto 16px;text-align:center;font-weight:700}
+.takebar button{margin-left:10px;border-radius:999px;padding:4px 16px;background:#fff;font-weight:800}
+.cart{position:fixed;right:18px;bottom:18px;z-index:9;background:var(--primary);color:var(--ink);border:2px solid var(--primary-line);border-radius:999px;padding:14px 26px;font-weight:800;font-size:1.05rem;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.cart b{background:#fff;color:var(--ink);border-radius:99px;padding:0 10px;margin-left:6px}
+.pos.incart{box-shadow:0 0 0 4px var(--d),0 8px 18px rgba(0,0,0,.15);transform:translateY(-3px)}
+.pos.incart::after{content:'In cart';position:absolute;bottom:8px;right:8px;background:var(--d);color:#fff;font-size:.72rem;font-weight:800;border-radius:99px;padding:0 8px}
+body.taking .pos .loc{display:none}
+body.taking .pos:not(.full){opacity:.45}
+.cartitem{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid var(--line)}
+.cartitem button{border-radius:999px;padding:4px 14px;background:#ffd0cc;font-weight:800;flex:none}
+.cart-loc{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--c);border:2px solid var(--d);color:var(--ink);font-weight:800;font-size:.82rem;line-height:1.3}
+
+.crumbs{position:relative;z-index:6}
+.dd{position:relative;display:inline-block}
+.dd>button::after,.dd>.here::after{content:' ▾';font-size:.8em;opacity:.6}
+.dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:8px;z-index:30}
+.dd.open .dd-menu{display:block}
+@media (hover:hover){.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}}
+.dd-box{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:10px;min-width:150px}
+.crumbs .dd-box button{background:var(--c);border:3px solid transparent;border-radius:999px;padding:7px 16px;font-weight:800;text-align:left;box-shadow:none;white-space:nowrap}
+.crumbs .dd-box button.on{border-color:var(--d)}
+.crumbs .dd-box button:hover{transform:translateX(3px);box-shadow:none}
+.loginbox{position:absolute;top:14px;right:20px;z-index:40;display:flex;gap:10px;align-items:center;font-weight:700}
+.loginbtn{background:#fff;border-radius:999px;padding:8px 22px;font-weight:800;box-shadow:var(--shadow)}
+.xbtn{position:absolute;top:12px;right:14px;width:38px;height:38px;border-radius:50%;background:#f1ece0;font-size:1.5rem;line-height:1;padding:0;font-weight:700;color:var(--ink)}
+.xbtn:hover{background:#ffd0cc}
+dialog h2{padding-right:44px}
+@media (max-width:1000px){.top{padding-top:52px}}
+
+.overview{background:transparent;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:16px}
+.ov-block{background:#fff;border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+.ov-label{font-weight:800;color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.ov-row{display:flex;flex-wrap:nowrap;gap:10px;margin:0}
+.ov-row button{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:9px 6px}
+.ov-row small{display:block}
+.ov-block .pk-grid{background:transparent;padding:0}
+.grid{max-width:960px;margin-left:auto;margin-right:auto}
+@media (max-width:700px){.ov-row{flex-wrap:wrap}}
+
+dialog select{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:16px;font:inherit;background:#fff}
+.pn{position:absolute;top:5px;left:8px;font-size:.72rem;font-weight:700;opacity:.65;line-height:1}
+.pk-grid button{position:relative}
+.pk-grid .pi.nm{font-size:.95rem;font-weight:800;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;color:var(--ink)}
+.pk-grid .pi.by{font-size:.72rem;font-weight:600;opacity:.8}
+.pk-grid button.taken{padding:20px 4px 5px;min-height:66px}
+.pk-grid.ov div{position:relative;min-height:76px}
+.pk-grid.ov div.taken{padding:20px 6px 6px}
+.logtbl thead th{position:sticky;top:0;z-index:2}
+.logtbl tfoot th{background:#fff8e1}
+.logfilter th{top:34px;background:#fffdf5;padding:4px 6px}
+.logfilter input,.logfilter select{width:100%;min-width:76px;padding:4px 8px;border-radius:10px;font-size:.85rem;border:2px solid var(--line);font:inherit;font-size:.85rem;background:#fff}
+.sortable{cursor:pointer;user-select:none}.sortable:hover{background:#fff1c9}
+.logtbl .num{text-align:right}
+.a-add{color:#2a9d68;font-weight:800}
+
+.fbtn{background:none;border:0;padding:0 5px;margin-left:4px;font-size:.8rem;color:var(--muted);cursor:pointer;border-radius:6px}
+.fbtn:hover{background:#fff1c9}
+.fbtn.on{background:#ffd9a8;color:var(--ink)}
+.fpop{position:fixed;z-index:60;width:250px;background:#fff;border:2px solid var(--btn-line);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.25);padding:10px;text-align:left;font-weight:400;font-size:.92rem}
+.fpop .fq{width:100%;padding:6px 10px;border-radius:10px;border:2px solid var(--line);font:inherit;font-size:.9rem}
+.fpop .frow{display:flex;gap:6px;margin:6px 0}
+.fpop .frow button,.fpop .fact button{border-radius:999px;padding:4px 12px;font-weight:800;font-size:.85rem;background:#fff;border:2px solid var(--btn-line)}
+.fpop .fact{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}
+.fpop .fact .ok{background:var(--primary);border-color:var(--primary-line)}
+.flist{max-height:220px;overflow:auto;border:2px solid var(--line);border-radius:10px;padding:4px 8px}
+.flist label{display:flex;gap:8px;align-items:center;font-weight:400;margin:0;padding:2px 0;cursor:pointer}
+.flist label[hidden]{display:none}
+.fpop input[type=checkbox]{width:auto;padding:0;margin:0}
+.pk-grid button.taken{box-shadow:inset 0 0 0 2px var(--d)}
+.pn{top:9px;left:11px}
+.pk-grid.ov div{min-height:92px}
+.pk-grid.ov div.taken{padding:28px 8px 8px}
+.pk-grid.ov .pi.nm{font-size:1.2rem}
+.pk-grid.ov .pi.by{font-size:.85rem}
+textarea::placeholder{color:#b9b4c4}
+
+.pos.full .nm{align-self:stretch;text-align:center}
+.pos.full .row{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px}
+.pos.full .sv{font-size:.78rem;opacity:.8}
+.pos.full .pp{padding:2px 12px;font-size:.82rem;margin:2px 0}
+.sugg{max-height:230px;overflow:auto;border:2px solid var(--line);border-radius:14px;margin-top:6px;background:#fff}
+.sugg button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 14px}
+.sugg button:hover{background:#fff8e1;transform:none;box-shadow:none}
+.sugg small{color:var(--muted);font-weight:600}
+#logBody tr[data-code]{cursor:pointer}
+#logBody tr[data-code]:hover{background:#fff8e1}
+.logtbl td.lognote{white-space:normal;min-width:170px;max-width:320px}
+
+.fbtn.sorted{color:var(--ink);font-weight:800}
+.fpop .fsort{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.fpop .fsort button{border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem;text-align:left;background:#fff;border:2px solid var(--line)}
+.fpop .fsort button.on{background:var(--primary);border-color:var(--primary-line)}
+
+.pos.full .nm,.pk-grid.ov .pi.nm{text-transform:uppercase}
+.pk-grid.ov .pn{font-size:.9rem;top:8px;left:12px}
+
+/* ===== 6. RESPONSIVE ===== */
+@media (max-width:860px){.home{grid-template-columns:1fr}.tank{max-width:380px;margin:0 auto}}
+@media (max-width:560px){.ranks{grid-template-columns:1fr}.grid{gap:8px;padding:10px}.pos{min-height:96px;border-radius:16px;padding:4px}.pos.full{padding:26px 6px 6px;font-size:.8rem}.pos .av{font-size:.7rem}.pos .n{font-size:.8rem;top:4px;left:7px}.pos .loc{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 7. PHONES (desktop layout is unchanged: everything below only applies on narrow screens) ===== */
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:12px 12px 100px}
+  .top{padding-top:48px}
+  .top p{font-size:1rem}
+  .loginbox{top:10px;right:12px}
+  .loginbtn{padding:6px 16px}
+  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .toolbar .addstock{width:100%;padding:11px 6px;font-size:.95rem}
+  .toolbar .searchbox{grid-column:1/-1;max-width:none;flex:none}
+  .searchbox input{padding:11px 18px;font-size:16px}
+  .crumbs{margin:12px 0 14px;gap:4px}
+  .crumbs button,.crumbs .here{padding:9px 14px}
+  .dd-menu{left:0;transform:none}
+  .dd:last-child .dd-menu{left:auto;right:0}
+  .view h2{font-size:1.5rem !important;margin-top:12px !important}
+  .home{gap:18px}
+  .ov-block{padding:12px}
+  .ov-row{flex-wrap:wrap}
+  .ov-row button{flex:1 1 calc(33% - 8px);padding:8px 4px}
+  /* the 5 x 5 layout stays on phones (same as the real box): compact cards, tap a cell for the full details */
+  .pk-grid.ov{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .pk-grid.ov div{min-height:0;aspect-ratio:3/4;border-radius:10px;font-size:.85rem;padding:3px}
+  .pk-grid.ov div.taken{padding:15px 3px 3px;justify-content:flex-start}
+  .pk-grid.ov .pi.nm{font-size:clamp(.62rem,3vw,.8rem);-webkit-line-clamp:3;line-height:1.1}
+  .pk-grid.ov .pi.by{display:block;font-size:clamp(.5rem,2.4vw,.64rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .pn{top:2px;left:4px;font-size:.6rem}
+  .stack{padding:12px;border-radius:26px}
+  .floor{padding:16px;font-size:1.15rem;gap:8px}
+  .floor span:first-child{white-space:nowrap}
+  .floor span:last-child{font-size:.85rem;text-align:right}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px;border-width:3px;border-radius:20px;max-width:none}
+  .pos{min-height:0;aspect-ratio:3/4;padding:17px 3px 3px;border-radius:10px;border-width:2px;font-size:clamp(.55rem,2.6vw,.72rem);line-height:1.15;gap:1px;overflow:hidden}
+  .pos .n{top:2px;left:4px;font-size:clamp(.55rem,2.6vw,.7rem);background:none;padding:0}
+  .pos.full{padding:15px 3px 3px;font-size:clamp(.5rem,2.5vw,.66rem);line-height:1.15;align-items:flex-start;justify-content:flex-start}
+  .pos.full .nm{font-size:clamp(.62rem,3vw,.8rem);line-height:1.1;margin-bottom:1px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+  .pos.full .pp{font-size:clamp(.52rem,2.5vw,.7rem);padding:1px 7px;margin:1px 0}
+  .pos .by{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .pos .sv{display:none}
+  .pos.full .row{display:contents}
+  .pos.full .pp{order:1}
+  .pos.full .by{order:2}
+  .pos.full .dt{order:3}
+  .pos svg{width:48%}
+  .pos .av{font-size:clamp(.45rem,2.2vw,.6rem)}
+  .pos .loc{display:none}
+  .pos.full .nt{top:2px;bottom:auto;right:3px;font-size:.68rem;line-height:1}
+  .pos.incart::after{content:'✓';top:auto;bottom:3px;right:3px;padding:0 4px;font-size:.65rem}
+  .pk-grid button{min-height:48px}
+  .pk-grid button.taken{padding:18px 2px 3px;min-height:58px}
+  .pk-grid .pi.nm{font-size:.68rem}
+  .pk-grid .pi.by{display:none}
+  dialog{padding:16px;border-radius:22px}
+  dialog h2{font-size:1.3rem}
+  .actions button{padding:10px 16px}
+  .cart{right:12px;bottom:12px;padding:12px 20px;font-size:1rem}
+  .takebar{font-size:.9rem;padding:8px 12px}
+  .logtbl{font-size:.82rem}
+  #toast{bottom:84px}
+  .sugg{max-height:100px}
+}
+@media (max-width:380px){
+  .toolbar .addstock{font-size:.88rem}
+}
+
+/* ===== 8. PHONES: text shrinks to fit inside each small card (no "…") ===== */
+.pos .ic{font-style:normal}
+.pos .ds{display:none}
+@media (max-width:700px){
+  .pos .ic{display:none}
+  .pos .df{display:none}
+  .pos .ds{display:inline}
+  .pos.full .dt{white-space:nowrap;opacity:.85}
+  .pos{aspect-ratio:5/7}
+  .pk-grid.ov div{aspect-ratio:5/7}
+  .pos.full{font-size:calc(var(--fs,1) * clamp(.5rem,2.5vw,.66rem))}
+  .pos.full .nm{font-size:calc(var(--fs,1) * clamp(.62rem,3vw,.8rem));display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+  .pos.full .pp{font-size:calc(var(--fs,1) * clamp(.52rem,2.5vw,.7rem))}
+  .pos .by{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.1}
+  .pk-grid.ov .pi.nm{font-size:calc(var(--fs,1) * clamp(.62rem,3vw,.8rem));display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+  .pk-grid.ov .pi.by{font-size:calc(var(--fs,1) * clamp(.5rem,2.4vw,.64rem));white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.1}
+  .pk-grid button.taken .pi.nm{font-size:calc(var(--fs,1) * .68rem);display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+  .pos.full > *,.pk-grid.ov div.taken > *,.pk-grid button.taken > *{flex-shrink:0}
+  .pos.full .nm,.pk-grid.ov .pi.nm,.pk-grid button.taken .pi.nm{overflow:visible}
+}
+
+/* ===== 9. PHONES, Home page: cells hug their text, the 5 floors sit on one row ===== */
+@media (max-width:700px){
+  .pk-grid.ov div{aspect-ratio:auto;min-height:54px}
+  .pk-grid.ov div.taken{padding:16px 3px 5px}
+  .pk-grid.ov div:not(.taken){font-size:.8rem}
+  .pk-floors.ov-row{flex-wrap:nowrap;gap:5px}
+  .pk-floors.ov-row button{flex:1 1 0;min-width:0;padding:7px 2px;font-size:.78rem}
+  .pk-floors.ov-row small{font-size:.68rem}
+}
+
+/* ===== 10. PHONES: spacing under the number, small overview number, compact rank buttons ===== */
+@media (max-width:700px){
+  .pos.full{padding:21px 3px 4px;gap:3px}
+  .pos.full .nm{margin-bottom:2px}
+  .pk-grid.ov .pn{font-size:.55rem;top:3px;left:5px}
+  .pk-ranks.ov-row button{font-size:.78rem;padding:7px 4px}
+  .pk-ranks.ov-row small{font-size:.68rem}
+}
+
+/* ===== 11. TOOLBAR COMPACT ON MOBILE/TABLET + N2 LEVEL NOTICE & BADGE ===== */
+.tb-ico{display:none}
+.tb-ico svg{width:13px;height:13px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:1024px) and (min-width:701px){
+  .toolbar{gap:6px}
+  .toolbar .addstock{padding:9px 14px;font-size:.9rem}
+}
+@media (max-width:700px){
+  .toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+  .toolbar .addstock{width:auto;flex:0 1 auto;padding:7px 11px;font-size:.82rem;line-height:1.2;white-space:nowrap}
+  .toolbar .tb-full{display:none}
+  .toolbar .tb-ico{display:inline-flex;align-items:center;gap:3px}
+  .toolbar .searchbox{flex:1 1 100%;max-width:none;order:99;margin-top:2px}
+}
+.n2-notice{margin-top:8px;padding:10px 14px;border-radius:14px;font-size:.92rem;font-weight:700;line-height:1.35}
+.n2-notice.warn-yellow{background:#fff8db;border:2px solid #f0be2f;color:#6e5000}
+.n2-notice.warn-red{background:#ffe3df;border:2px solid #ff6f66;color:#991b1b}
+.n2-badge{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:800;background:#fff;box-shadow:var(--shadow)}
+.n2-badge.lvl-yellow{background:#fff8db;border:2px solid #f0be2f;color:#6e5000}
+.n2-badge.lvl-red{background:#ffe3df;border:2px solid #ff6f66;color:#991b1b}
+</style>
+</head>
+<body>
+<div class="loginbox" id="loginbox"></div>
+<div class="wrap">
+  <header class="top">
+    <h1>Labcell_USTH: N2 cell storage</h1>
+    <p>Liquid Nitrogen Storage Map</p>
+    <div class="toolbar">
+      <button class="addstock t-coral" onclick="openStock()" title="Add Stock"><span class="tb-full">+ Add Stock</span><span class="tb-ico">+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 6h6v12a4 4 0 0 1-4 4h0a4 4 0 0 1-4-4V6z"/><line x1="7" y1="13" x2="17" y2="13"/></svg></span></button>
+      <button class="addstock t-sky" onclick="startTake()" title="Take out"><span class="tb-full">− Take out</span><span class="tb-ico">− <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 6h6v12a4 4 0 0 1-4 4h0a4 4 0 0 1-4-4V6z"/><line x1="7" y1="13" x2="17" y2="13"/></svg></span></button>
+      <button class="addstock t-lav" onclick="openLog()" title="Tracking log"><span class="tb-full">Tracking log</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> Log</span></button>
+      <button class="addstock t-mint" onclick="openStats()" title="Statistics"><span class="tb-full">Statistics</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Stats</span></button>
+      <button class="addstock t-butter" id="btnImport" onclick="openImport()" title="Import data" hidden><span class="tb-full">Import data</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Import</span></button>
+      <button class="addstock t-sand" onclick="exportData()" title="Export data"><span class="tb-full">Export data</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Export</span></button>
+      <button class="addstock t-rose" id="btnMembers" onclick="openMembers()" title="Manage members" hidden><span class="tb-full">Manage members</span><span class="tb-ico">👥</span></button>
+      <input type="file" id="importFile" accept=".xlsx,.csv,.json,application/json" hidden>
+      <div class="searchbox">
+        <input id="q" type="search" placeholder="Search: name, passage, stored by, date, notes…" autocomplete="off" aria-label="Search cells">
+        <div class="results" id="results" hidden></div>
+      </div>
+    </div>
+  </header>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <div class="takebar" id="takebar" hidden></div>
+  <main id="app"></main>
+  <button class="cart" id="cartBtn" hidden onclick="openCart()"></button>
+  <dialog id="dlg"></dialog>
+  <div id="toast" role="status"></div>
+</div>
+
+<script>
+/* =========================================================
+   TANK STRUCTURE: edit here to change names or counts
+   6 ranks x 5 floors x 25 positions = 750 positions
+   (Colors are in the CSS above: .Y .R .BL .W .G .BR)
+   ========================================================= */
+const RANKS = [
+  {code:'Y',  name:'Yellow'}, {code:'R', name:'Red'},   {code:'BL', name:'Blue'},
+  {code:'W',  name:'White'},  {code:'G', name:'Green'}, {code:'BR', name:'Brown'}
+];
+const FLOORS = 5, POSITIONS = 25;
+
+/* Location code, e.g. Y-F01-P01 */
+const pad = n => String(n).padStart(2, '0');
+const locationCode = (rank, floor, pos) => `${rank}-F${pad(floor)}-P${pad(pos)}`;
+const findRank = code => RANKS.find(r => r.code === code);
+
+/* =========================================================
+   CELL DATA: synced in real time via Firebase Firestore
+   ========================================================= */
+let byCode = {};        // location_code -> cell
+let loadError = '';
+let isLoading = true;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtPassage = p => !p ? '–' : (/^p/i.test(p) ? String(p).toUpperCase() : 'P' + p);
+const fmtDateShort = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1].slice(2)}` : (d || '–'); };   // 16/11/26 for small cards
+const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || '–'); };
+
+function getList() { return Object.values(byCode); }
+function loadSamples() {
+  refreshNames();
+  route();
+}
+
+const app = document.getElementById('app');
+const crumbs = document.getElementById('crumbs');
+
+/* ---------- Small illustrations (inline SVG) ---------- */
+// A little cryo-vial on every Rank card (colored by the rank)
+const vialIcon = `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="6" width="20" height="10" rx="5" fill="var(--d)"/><rect x="18" y="14" width="28" height="44" rx="12" fill="#fff" stroke="var(--d)" stroke-width="4"/><rect x="22" y="34" width="20" height="20" rx="8" fill="var(--d)" opacity=".55"/><circle cx="28" cy="40" r="2.5" fill="#fff"/><circle cx="36" cy="46" r="2" fill="#fff"/></svg>`;
+// Empty slot: dashed circle = free space
+const slotIcon = `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#ffffffaa" stroke="var(--d)" stroke-width="3.5" stroke-dasharray="5 6" stroke-linecap="round"/></svg>`;
+
+/* Top-down tank drawing: six clickable pie slices, one per rank */
+function tankSvg() {
+  const cx = 200, cy = 200, R = 170, r = 52, n = RANKS.length;
+  const xy = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)].map(v => v.toFixed(1));
+  const pt = (rad, a) => xy(rad, a).join(' ');
+  let s = `<svg viewBox="0 0 400 400" role="img" aria-label="Top view of the LN2 tank with six ranks">
+    <circle cx="200" cy="200" r="190" fill="#dfeaf7"/><circle cx="200" cy="200" r="182" fill="#f4f9ff" stroke="#b9cde6" stroke-width="6"/>`;
+  RANKS.forEach((rk, i) => {
+    const a0 = -Math.PI / 2 + i * 2 * Math.PI / n + 0.03, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / n - 0.03, mid = (a0 + a1) / 2;
+    const [tx, ty] = xy(115, mid);
+    s += `<g class="wedge ${rk.code}" data-rank="${rk.code}" tabindex="0" role="link" aria-label="${rk.name} Rank">
+      <path d="M${pt(r,a0)} L${pt(R,a0)} A${R} ${R} 0 0 1 ${pt(R,a1)} L${pt(r,a1)} A${r} ${r} 0 0 0 ${pt(r,a0)}Z" fill="var(--c)" stroke="var(--d)" stroke-width="4" stroke-linejoin="round"/>
+      <text x="${tx}" y="${ty}" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#403a4d">${rk.code}</text></g>`;
+  });
+  return s + `<circle cx="200" cy="200" r="46" fill="#fff" stroke="#b9cde6" stroke-width="5"/><text x="200" y="196" text-anchor="middle" font-size="20" font-weight="800" fill="#4fa3f0">LN₂</text><text x="200" y="218" text-anchor="middle" font-size="14" fill="#857f94">-196 °C</text></svg>`;
+}
+
+/* ---------- Breadcrumb: Home > Yellow Rank > Floor 3 ---------- */
+function drawCrumbs(rank, floor) {
+  const sep = '<span class="sep">›</span>';
+  // Hover the Rank crumb -> 6 colors (keeps the same floor if you are on a floor page)
+  const rankMenu = RANKS.map(r => `<button class="${r.code}${rank && r.code === rank.code ? ' on' : ''}" onclick="goto('${r.code}'${floor ? ',' + floor : ''})">${r.name}</button>`).join('');
+  // Hover the Floor crumb -> Floor 5 ... Floor 1 of the same rank
+  const floorMenu = rank ? [5,4,3,2,1].map(f => `<button class="${rank.code}${f === floor ? ' on' : ''}" onclick="goto('${rank.code}',${f})">Floor ${f}</button>`).join('') : '';
+  let h = rank ? '<button onclick="goto()">Home</button>' : '<span class="here">Home</span>';
+  if (rank) {
+    const label = floor ? `<button onclick="goto('${rank.code}')">${rank.name} Rank</button>` : `<span class="here ${rank.code}">${rank.name} Rank</span>`;
+    h += sep + `<span class="dd">${label}<span class="dd-menu"><span class="dd-box">${rankMenu}</span></span></span>`;
+  }
+  if (floor) h += sep + `<span class="dd"><span class="here ${rank.code}">Floor ${floor}</span><span class="dd-menu"><span class="dd-box">${floorMenu}</span></span></span>`;
+  crumbs.innerHTML = h;
+}
+
+/* ---------- Pages ---------- */
+function latestN2Badge() {
+  const logs = getLog();
+  for (let i = logs.length - 1; i >= 0; i--) {
+    if (logs[i].n2_level) {
+      const lv = logs[i].n2_level;
+      const cls = lv === 'Below 10L' ? ' lvl-red' : (lv === '10L left' ? ' lvl-yellow' : '');
+      const icon = lv === 'Below 10L' ? '🚨' : (lv === '10L left' ? '⚠️' : '❄️');
+      return `<div class="n2-badge${cls}" title="Checked at ${esc(fmtDT(logs[i].time))} by ${esc(logs[i].by || '–')}">${icon} Latest N₂ level: ${esc(lv)} <small style="font-weight:600;opacity:.8">(${esc(fmtDT(logs[i].time))})</small></div>`;
+    }
+  }
+  return '';
+}
+
+// Home: tank drawing (click a slice = open that rank) + overview of one floor (view only)
+let homeR = 'Y', homeF = 1;
+function showHome() {
+  drawCrumbs();
+  document.title = 'Labcell_USTH: N2 cell storage';
+  app.innerHTML = `<div class="view home">
+    <div class="tank">${tankSvg()}${latestN2Badge()}</div>
+    <div class="overview" id="overview"></div></div>`;
+  // Clicking a tank slice opens that rank page (same as before)
+  app.querySelectorAll('.wedge').forEach(w => {
+    w.onclick = () => goto(w.dataset.rank);
+    w.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goto(w.dataset.rank); } };
+  });
+  drawOverview();
+}
+
+// Quick look: pick a rank + floor, see all 25 positions with cell name and stored by. Click the grid to open that floor.
+function drawOverview() {
+  const total = FLOORS * POSITIONS;
+  const countRank = rc => Object.keys(byCode).filter(k => k.startsWith(rc + '-')).length;
+  const countFloor = f => Object.keys(byCode).filter(k => k.startsWith(`${homeR}-F${pad(f)}-`)).length;
+  let grid = '';
+  for (let p = 1; p <= POSITIONS; p++) {
+    const code = locationCode(homeR, homeF, p), c = byCode[code];
+    grid += c
+      ? `<div class="taken" title="${esc(c.name)} · ${esc(c.stored_by)} · ${code}"><span class="pn">${p}</span><span class="pi nm">${esc(c.name)}</span><span class="pi by">${esc(c.stored_by) || '–'}</span></div>`
+      : `<div title="${code}">${p}</div>`;
+  }
+  const box = document.getElementById('overview');
+  box.innerHTML = `
+    <div class="ov-block"><div class="ov-label">Rank</div>
+      <div class="pk-ranks ov-row">${RANKS.map(r => `<button class="${r.code}${r.code === homeR ? ' on' : ''}" data-r="${r.code}">${r.name}<small>${countRank(r.code)}/${total}</small></button>`).join('')}</div></div>
+    <div class="ov-block ${homeR}"><div class="ov-label">Floor</div>
+      <div class="pk-floors ov-row">${[5,4,3,2,1].map(f => `<button class="${f === homeF ? 'on' : ''}" data-f="${f}">Floor ${f}<small>${countFloor(f)}/${POSITIONS}</small></button>`).join('')}</div></div>
+    <div class="ov-block ${homeR}"><div class="pk-grid ov">${grid}</div></div>`;
+  fitCards(box);
+  // Click anywhere on the grid -> open the full page of this floor
+  const g = box.querySelector('.pk-grid');
+  g.setAttribute('role', 'link'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', 'Open this floor');
+  g.onclick = () => goto(homeR, homeF);
+  g.onkeydown = e => { if (e.key === 'Enter') goto(homeR, homeF); };
+  box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { homeR = b.dataset.r; drawOverview(); });
+  box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { homeF = +b.dataset.f; drawOverview(); });
+}
+
+function showRank(rank) {
+  drawCrumbs(rank);
+  document.title = `${rank.name} Rank · Labcell_USTH`;
+  let floors = '';
+  for (let f = FLOORS; f >= 1; f--)   // Floor 5 (top) down to Floor 1 (bottom)
+    { const used = Object.keys(byCode).filter(k => k.startsWith(`${rank.code}-F${pad(f)}-`)).length, avail = POSITIONS - used;
+      floors += `<button class="floor" onclick="goto('${rank.code}',${f})"><span style="color:var(--ink)">Floor ${f}</span><span>${f === FLOORS ? 'top · ' : f === 1 ? 'bottom · ' : ''}${avail === 0 ? 'Full' : avail + ' of ' + POSITIONS + ' available'} ›</span></button>`; }
+  app.innerHTML = `<div class="view ${rank.code}">
+    <p style="text-align:center"><button class="back" onclick="goto()">← Back to Ranks</button></p>
+    <h2 style="text-align:center;margin:18px 0 30px;font-size:2rem">${rank.name} Rank <small style="color:var(--muted)">(${rank.code})</small></h2>
+    <div class="stack"><span class="tag t">Top of tank</span>${floors}<span class="tag b">Bottom of tank</span></div></div>`;
+}
+
+function showFloor(rank, floor) {
+  drawCrumbs(rank, floor);
+  document.title = `${rank.name} Rank · Floor ${floor} · Labcell_USTH`;
+  let cells = '';
+  for (let p = 1; p <= POSITIONS; p++) {   // 1..25, left to right, row by row
+    const code = locationCode(rank.code, floor, p);
+    const s = byCode[code];
+    cells += s
+      // Occupied: cell name, passage, stored by, date
+      ? `<button class="pos full${code === highlight ? ' hl' : ''}${takeSel.has(code) ? ' incart' : ''}" data-code="${code}" aria-label="Position ${p}, ${esc(s.name)}, ${code}"><span class="n">${p}</span><b class="nm">${esc(s.name)}</b><span class="row"><span class="pp">${esc(fmtPassage(s.passage))}</span><span class="dt"><i class="ic">📅</i> <span class="df">${fmtDate(s.storage_date)}</span><span class="ds">${fmtDateShort(s.storage_date)}</span></span></span><span class="by"><i class="ic">👤</i> ${esc(s.stored_by) || '–'}</span><span class="sv">Supervisor: ${esc(s.supervisor) || '–'}</span>${s.notes ? '<span class="nt" title="Has notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>' : ''}<span class="loc">${code}</span></button>`
+      // Empty
+      : `<button class="pos${code === highlight ? ' hl' : ''}" data-code="${code}" aria-label="Position ${p}, available, ${code}"><span class="n">${p}</span>${slotIcon}<span class="av">Available</span><span class="loc">${code}</span></button>`;
+  }
+  app.innerHTML = `<div class="view ${rank.code}">
+    <p style="text-align:center"><button class="back" onclick="goto('${rank.code}')">← Back to ${rank.name} Rank</button></p>
+    <h2 style="text-align:center;margin:18px 0 8px;font-size:2rem">${rank.name} Rank · Floor ${floor}</h2>
+    ${loadError ? `<div class="warn">⚠️ ${esc(loadError)}</div>` : ''}
+    <div class="picked" id="picked">Tap a position to see its location code</div>
+    <div class="grid">${cells}</div></div>`;
+  app.querySelectorAll('.pos').forEach(b => b.onclick = () => {
+    const code = b.dataset.code;
+    if (takeMode) {   // take-out mode: occupied cells go in / out of the cart
+      if (!byCode[code]) { toast('This position is empty.'); return; }
+      takeSel.has(code) ? takeSel.delete(code) : takeSel.add(code);
+      b.classList.toggle('incart', takeSel.has(code)); updateTakeUI(); return;
+    }
+    app.querySelectorAll('.pos.sel').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    document.getElementById('picked').innerHTML = `Selected: <b>${b.dataset.code}</b>`;
+    openCell(b.dataset.code);   // open the Add / Edit form
+  });
+  // Coming from Search: scroll the page to the highlighted position
+  fitCards(app);
+  const hl = app.querySelector('.pos.hl');
+  if (hl) hl.scrollIntoView({block:'center'});
+  highlight = null;
+}
+
+/* =========================================================
+   ADD / EDIT / REMOVE CELLS (saved in this browser)
+   ========================================================= */
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 3000);
+}
+
+// Show HTML inside the dialog (open it if needed)
+function showDlg(html) {
+  const dlg = document.getElementById('dlg');
+  dlg.style.width = '';
+  dlg.innerHTML = '<button type="button" class="xbtn" aria-label="Close">×</button>' + html;
+  dlg.querySelector('.xbtn').onclick = () => dlg.close();
+  if (!dlg.open) dlg.showModal();
+  return dlg;
+}
+const $id = id => document.getElementById(id);
+
+// Supervisors you can choose from (add or remove names here)
+const SUPERVISORS = ['Dr. Thanh Huong', 'Dr. Trang Huyen', 'Dr. Phuong Tran', 'Dr. Nguyen Quan', 'Assoc.Prof. Hai Dang'];
+const supOptions = val => '<option value="">–</option>' + [...SUPERVISORS, ...(val && !SUPERVISORS.includes(val) ? [val] : [])].map(n => `<option${n === val ? ' selected' : ''}>${esc(n)}</option>`).join('');
+
+// Click on a position: occupied -> view details + notes, empty -> add form
+function openCell(code) {
+  if (byCode[code]) viewCell(code);
+  else if (!getUser()) openLogin(() => editCell(code));   // adding is recorded with your name
+  else editCell(code);
+}
+
+// VIEW: shows all info including notes (Edit / Remove require login)
+function viewCell(code) {
+  const s = byCode[code];
+  const logged = !!getUser();
+  showDlg(`<h2>${esc(s.name)}</h2>
+    <p style="color:var(--muted);margin:4px 0 8px">📍 <b>${code}</b></p>
+    <div class="view-row"><b>Passage</b>${esc(fmtPassage(s.passage))}</div>
+    <div class="view-row"><b>Stored by</b>${esc(s.stored_by) || '–'}</div>
+    <div class="view-row"><b>Storage date</b>${fmtDate(s.storage_date)}</div>
+    <div class="view-row"><b>Supervisor</b>${esc(s.supervisor) || '–'}</div>
+    <div class="view-row"><b>Notes</b><div class="note-box">${esc(s.notes) || 'No notes.'}</div></div>
+    <div class="actions">${logged ? '<button class="ok" id="bEdit">Edit</button><button class="del" id="bDel">Remove</button>' : ''}<button id="bClose">Close</button></div>`);
+  if (logged) {
+    $id('bEdit').onclick = () => editCell(code);
+    $id('bDel').onclick = () => confirmRemove(code);
+  }
+  $id('bClose').onclick = () => $id('dlg').close();
+}
+
+// FORM: Add (empty position) or Edit (occupied position)
+function editCell(code) {
+  const s = byCode[code];
+  showDlg(`<h2>${s ? 'Edit cell' : 'Add cell'}</h2>
+    <p style="color:var(--muted);margin:4px 0 0">📍 <b>${code}</b></p>
+    <label for="f_name">Cell name *</label><input id="f_name" value="${esc(s?.name)}" autocomplete="off">
+    <label for="f_pas">Passage</label><input id="f_pas" value="${esc(s?.passage)}" placeholder="e.g. P12">
+    <label for="f_by">Stored by</label><input id="f_by" value="${esc(s?.stored_by)}" data-title autocapitalize="words" autocomplete="off">
+    <label for="f_date">Storage date${s ? '' : ' *'}</label><input id="f_date" type="date" value="${esc((s?.storage_date || new Date().toISOString()).slice(0,10))}">
+    <label for="f_gv">Supervisor${s ? '' : ' *'}</label><select id="f_gv">${supOptions(s?.supervisor)}</select>
+    <label for="f_notes">Notes</label><textarea id="f_notes" rows="3" placeholder="Media: DMEM + 10% FBS + 1% P/S; special notes for culturing, …">${esc(s?.notes)}</textarea>
+    <p class="err" id="dlgErr"></p>
+    <div class="actions"><button class="ok" id="bSave">Save</button><button id="bCancel">Cancel</button></div>`);
+  $id('bSave').onclick = () => saveCell(code);
+  attachSuggest($id('f_name'));
+  $id('bCancel').onclick = () => s ? viewCell(code) : $id('dlg').close();
+}
+
+async function saveCell(code) {
+  if (!getUser()) { $id('dlgErr').textContent = 'Please login first.'; return; }
+  const v = id => $id(id).value.trim();
+  const d = {name:v('f_name'), passage:v('f_pas'), stored_by:titleCase(v('f_by')), storage_date:v('f_date'), supervisor:v('f_gv'), notes:v('f_notes')};
+  if (!d.name) { $id('dlgErr').textContent = 'Cell name is required.'; return; }
+  if (!byCode[code] && !d.storage_date) { $id('dlgErr').textContent = 'Storage date is required.'; return; }
+  if (!byCode[code] && !d.supervisor) { $id('dlgErr').textContent = 'Please choose a supervisor.'; return; }
+  d.name = canonicalName(d.name);   // reuse the existing spelling of this cell name
+  const isEdit = !!byCode[code];
+  const btn = $id('bSave'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const item = isEdit ? {...byCode[code], ...d} : {id:Date.now(), location_code:code, ...d, media:''};
+    await window.fbSaveCells([item]);
+    if (!isEdit) await addLog([logEntry('ADD', code, d, getUser())]);
+    $id('dlg').close(); toast(isEdit ? 'Cell updated.' : 'Cell added.');
+  } catch (err) {
+    $id('dlgErr').textContent = 'Failed to save: ' + (err.message || 'Check your connection or permissions.');
+    btn.disabled = false; btn.textContent = 'Save';
+  }
+}
+
+// REMOVE: asks inside the dialog (no browser popup), then deletes from Firestore
+function confirmRemove(code) {
+  if (!getUser()) { openLogin(() => confirmRemove(code)); return; }
+  const s = byCode[code];
+  showDlg(`<h2>Remove cell?</h2>
+    <p>You are about to remove <b>${esc(s.name)}</b>.</p>
+    <p><b>${code}</b> will become available again.</p>
+    <p class="err" id="dlgErr"></p>
+    <div class="actions"><button class="del" id="bYes">Yes, remove</button><button id="bNo">Keep it</button></div>`);
+  $id('bYes').onclick = async () => {
+    const btn = $id('bYes'); btn.disabled = true; btn.textContent = 'Removing…';
+    try {
+      await window.fbDeleteCells([code]);
+      await addLog([logEntry('TAKE', code, s, getUser())]);
+      $id('dlg').close(); toast('Cell removed.');
+    } catch (err) {
+      $id('dlgErr').textContent = 'Failed to remove: ' + (err.message || 'Check permissions.');
+      btn.disabled = false; btn.textContent = 'Yes, remove';
+    }
+  };
+  $id('bNo').onclick = () => viewCell(code);
+}
+
+/* =========================================================
+   ADD STOCK: same info for many identical tubes, pick many free positions
+   ========================================================= */
+let stockSel = new Set(), stockR = 'Y', stockF = 1, stockN = 5, stockN2Level = '';
+
+function openStock() {
+  if (!getUser()) { openLogin(openStock); return; }   // adding is recorded with your name
+  const cur = findRank(location.hash.replace(/^#\/?/, '').split('/')[0]);   // start on the rank you are viewing
+  stockSel = new Set(); stockR = cur ? cur.code : 'Y'; stockF = 1;
+  const n2Opts = '<option value="">-- Select remaining N₂ level --</option>' +
+    N2_LEVELS.map(lv => `<option value="${esc(lv)}"${lv === stockN2Level ? ' selected' : ''}>${esc(lv)}</option>`).join('');
+  const dlg = showDlg(`<h2>Add stock</h2>
+    <p style="color:var(--muted);margin:4px 0 0">Same info for every tube, then choose where they go.</p>
+    <label for="s_name">Cell name *</label><input id="s_name" autocomplete="off">
+    <label for="s_pas">Passage</label><input id="s_pas" placeholder="e.g. P12">
+    <label for="s_by">Stored by</label><input id="s_by" data-title autocapitalize="words" autocomplete="off">
+    <label for="s_date">Storage date *</label><input id="s_date" type="date" value="${new Date().toISOString().slice(0,10)}">
+    <label for="s_gv">Supervisor *</label><select id="s_gv">${supOptions('')}</select>
+    <label for="s_n2">Remaining N₂ level *</label>
+    <select id="s_n2">${n2Opts}</select>
+    <div id="s_n2_notice">${renderN2Notice(stockN2Level)}</div>
+    <label for="s_notes">Notes</label><textarea id="s_notes" rows="3" placeholder="Media: DMEM + 10% FBS + 1% P/S; special notes for culturing, …"></textarea>
+    <label>Positions (only available ones can be picked)</label>
+    <div id="stockPick"></div>
+    <p class="err" id="dlgErr"></p>
+    <div class="actions"><button class="ok" id="bSaveStock">Save stock</button><button id="bCancelStock">Cancel</button></div>`);
+  dlg.style.width = 'min(640px,94vw)';
+  $id('s_n2').onchange = e => {
+    stockN2Level = e.target.value;
+    $id('s_n2_notice').innerHTML = renderN2Notice(stockN2Level);
+    if (stockN2Level) $id('dlgErr').textContent = '';
+  };
+  drawPicker();
+  $id('bSaveStock').onclick = saveStock;
+  attachSuggest($id('s_name'));
+  $id('bCancelStock').onclick = () => dlg.close();
+}
+
+// Draws rank buttons, floor buttons and a 5x5 mini grid (selected positions are remembered across ranks/floors)
+function drawPicker() {
+  let grid = '';
+  for (let p = 1; p <= POSITIONS; p++) {
+    const code = locationCode(stockR, stockF, p), cell = byCode[code], taken = !!cell;
+    grid += `<button type="button" data-code="${code}" class="${taken ? 'taken' : ''}${stockSel.has(code) ? ' sel' : ''}" ${taken ? `disabled title="${esc(cell.name)} · ${esc(cell.stored_by)} · ${code}"` : `title="${code}"`}>${taken ? `<span class="pn">${p}</span><span class="pi nm">${esc(cell.name)}</span><span class="pi by">${esc(cell.stored_by) || '–'}</span>` : p}</button>`;
+  }
+  $id('stockPick').innerHTML = `
+    <div class="pk-ranks">${RANKS.map(r => `<button type="button" class="${r.code}${r.code === stockR ? ' on' : ''}" data-r="${r.code}">${r.name}</button>`).join('')}</div>
+    <div class="${stockR}">
+      <div class="pk-floors">${[5,4,3,2,1].map(f => `<button type="button" class="${f === stockF ? 'on' : ''}" data-f="${f}">Floor ${f}</button>`).join('')}</div>
+      <div class="pk-grid">${grid}</div>
+    </div>
+    <div class="pk-sum"><b>${stockSel.size}</b> selected${stockSel.size ? ': ' + [...stockSel].sort().join(', ') : ''}</div>
+    <div class="pk-tools"><input id="pkN" type="number" min="1" max="750" value="${stockN}" aria-label="How many"><button type="button" id="pkAuto">Pick first free</button><button type="button" id="pkClear">Clear</button><small class="note">Adds to what you already picked</small></div>`;
+  const pick = $id('stockPick');
+  fitCards(pick);
+  pick.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { stockR = b.dataset.r; drawPicker(); });
+  pick.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { stockF = +b.dataset.f; drawPicker(); });
+  pick.querySelectorAll('.pk-grid button:not(.taken)').forEach(b => b.onclick = () => {
+    stockSel.has(b.dataset.code) ? stockSel.delete(b.dataset.code) : stockSel.add(b.dataset.code); drawPicker();
+  });
+  $id('pkClear').onclick = () => { stockSel.clear(); drawPicker(); };
+  $id('pkAuto').onclick = () => {   // adds the first N free positions (starting here) to what is already picked
+    stockN = Math.max(1, parseInt($id('pkN').value, 10) || 1);
+    const order = []; RANKS.forEach(r => { for (let f = 1; f <= FLOORS; f++) order.push([r.code, f]); });
+    const start = Math.max(0, order.findIndex(([r, f]) => r === stockR && f === stockF));   // begin where you are, then continue
+    const added = [];
+    outer: for (let k = 0; k < order.length; k++) {
+      const [rc, fl] = order[(start + k) % order.length];
+      for (let p = 1; p <= POSITIONS; p++) {
+        const c = locationCode(rc, fl, p);
+        if (!byCode[c] && !stockSel.has(c)) { stockSel.add(c); added.push(c); if (added.length >= stockN) break outer; }
+      }
+    }
+    if (added[0]) { const [r, f] = added[0].split('-'); stockR = r; stockF = +f.slice(1); }   // show where they are
+    drawPicker();
+  };
+}
+
+async function saveStock() {
+  if (!getUser()) { $id('dlgErr').textContent = 'Please login first.'; return; }
+  const v = id => $id(id).value.trim();
+  const n2Level = $id('s_n2').value;
+  const d = {name:v('s_name'), passage:v('s_pas'), stored_by:titleCase(v('s_by')), storage_date:v('s_date'), supervisor:v('s_gv'), notes:v('s_notes')};
+  if (!d.name) { $id('dlgErr').textContent = 'Cell name is required.'; return; }
+  if (!d.storage_date) { $id('dlgErr').textContent = 'Storage date is required.'; return; }
+  if (!d.supervisor) { $id('dlgErr').textContent = 'Please choose a supervisor.'; return; }
+  if (!n2Level) { $id('dlgErr').textContent = 'Please select the remaining N₂ level before adding stock.'; $id('s_n2').focus(); return; }
+  if (!stockSel.size) { $id('dlgErr').textContent = 'Pick at least one available position.'; return; }
+  const taken = [...stockSel].filter(c => byCode[c]);
+  if (taken.length) { $id('dlgErr').textContent = 'Already occupied: ' + taken.join(', '); return; }
+  d.name = canonicalName(d.name);   // reuse the existing spelling of this cell name
+  const btn = $id('bSaveStock'); btn.disabled = true; btn.textContent = 'Saving…';
+  try {
+    const t = Date.now(), codes = [...stockSel].sort();
+    const items = codes.map((code, i) => ({id:t + i, location_code:code, ...d, media:''}));
+    await window.fbSaveCells(items);
+    await addLog(codes.map(c => logEntry('ADD', c, d, getUser(), n2Level)));
+    stockN2Level = '';
+    $id('dlg').close(); toast(`${codes.length} cell${codes.length > 1 ? 's' : ''} added.`);
+  } catch (err) {
+    $id('dlgErr').textContent = 'Failed to save: ' + (err.message || 'Check connection or permissions.');
+    btn.disabled = false; btn.textContent = 'Save stock';
+  }
+}
+
+/* =========================================================
+   SEARCH: type any info (name, passage, stored by, date, notes, code)
+   ========================================================= */
+let highlight = null;   // position to highlight after jumping from a search result
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
+
+// "mai CHI" -> "Mai Chi" (first letter of every word capital, the rest lower case)
+function titleCase(t) { return String(t ?? '').normalize('NFC').toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()); }
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (!el.matches || !el.matches('[data-title]')) return;
+  const pos = el.selectionStart, v = titleCase(el.value);
+  if (v !== el.value) { el.value = v; try { el.setSelectionRange(pos, pos); } catch (err) {} }
+});
+
+function searchCells(q) {
+  const words = norm(q).split(/\s+/).filter(Boolean);   // every word you type must match
+  if (!words.length) return [];
+  const prep = n => { const ws = new Set(); n.split(/\s+/).forEach(w => { if (w) { ws.add(w); w.split(/[.,;|]+/).forEach(p => p && ws.add(p)); } }); return [...ws]; };
+  // where a match counts most: cell name (3), passage / stored by (2), everything else (1)
+  const rows = Object.values(byCode).map(c => ({c, fs:[[c.name, 3], [c.passage, 2], [c.stored_by, 2], [[c.storage_date, fmtDate(c.storage_date), c.supervisor, c.notes, c.location_code].join(' '), 1]].map(([t, wt]) => { const n = norm(t); return {n, wt, ws:prep(n)}; })}));
+  const score = (fs, w, mode) => Math.max(0, ...fs.map(f => mode === 'start' ? (f.ws.some(x => x.startsWith(w)) ? f.wt * 10 + (f.n.startsWith(w) ? 5 : 0) : 0) : (f.n.includes(w) ? f.wt : 0)));
+  const run = mode => rows.map(r => { const sc = words.map(w => score(r.fs, w, mode)); return sc.every(x => x > 0) ? {c:r.c, s:sc.reduce((a, b) => a + b, 0)} : null; }).filter(Boolean);
+  let hits = run('start');            // 1) words that START with what you typed
+  if (!hits.length) hits = run('any'); // 2) otherwise anywhere in the text (e.g. "1299" finds H1299)
+  return hits.sort((a, b) => b.s - a.s || a.c.location_code.localeCompare(b.c.location_code)).map(h => h.c);
+}
+const placeText = code => { const [r, f, p] = code.split('-'); return `${findRank(r)?.name ?? r} Rank · Floor ${+f.slice(1)} · Position ${+p.slice(1)}`; };
+
+function drawResults() {
+  const box = $id('results'), q = $id('q').value.trim();
+  if (!q) { box.hidden = true; return; }
+  const hits = searchCells(q).slice(0, 40);
+  box.hidden = false;
+  box.innerHTML = hits.length ? hits.map(c => `<button class="res ${c.location_code.split('-')[0]}" data-code="${c.location_code}"><b>${esc(c.name)}</b> · ${esc(fmtPassage(c.passage))} · ${esc(c.stored_by) || '–'} · ${fmtDate(c.storage_date)}<br><span class="where">${placeText(c.location_code)}</span> <small>${c.location_code}</small></button>`).join('')
+    : '<div class="res none">No cell found.</div>';
+}
+
+// Open the floor of a result and highlight its position
+function jumpTo(code) {
+  const [r, f] = code.split('-'), h = `#/${r}/${+f.slice(1)}`;
+  highlight = code;
+  $id('results').hidden = true; $id('q').value = '';
+  if (location.hash === h) route(); else location.hash = h;
+}
+$id('q').addEventListener('input', drawResults);
+$id('q').addEventListener('focus', drawResults);
+$id('q').addEventListener('keydown', e => { if (e.key === 'Escape') $id('results').hidden = true; });
+$id('results').addEventListener('click', e => { const b = e.target.closest('.res[data-code]'); if (b) jumpTo(b.dataset.code); });
+document.addEventListener('click', e => { if (!e.target.closest('.searchbox')) $id('results').hidden = true; });
+
+/* =========================================================
+   FILE HELPERS (no libraries): write / read Excel (.xlsx), CSV and JSON
+   ========================================================= */
+const stamp = () => new Date().toISOString().slice(0, 10);
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+const csvQuote = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+const toCsvBlob = (head, rows) => new Blob(['\ufeff' + [head, ...rows].map(r => r.map(csvQuote).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});   // BOM: Excel reads Vietnamese correctly
+
+// --- tiny ZIP writer (no compression) + minimal .xlsx writer ---
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+  files.forEach(f => {
+    const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+    lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(lh.buffer), name, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    cd.push(new Uint8Array(ch.buffer), name);
+    off += 30 + name.length + size;
+  });
+  const cdSize = cd.reduce((a, p) => a + p.length, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...cd, new Uint8Array(end.buffer)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xmlEsc = s => String(s ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const colName = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+const colIndex = s => s.split('').reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+function makeXlsx(head, rows, sheet) {
+  const enc = new TextEncoder(), X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const sheetXml = X + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>' +
+    [head, ...rows].map((r, ri) => `<row r="${ri + 1}">` + r.map((v, ci) => {
+      const ref = colName(ci) + (ri + 1);
+      return (typeof v === 'number' && isFinite(v)) ? `<c r="${ref}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+    }).join('') + '</row>').join('') + '</sheetData></worksheet>';
+  const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  return zipStore([
+    {name:'[Content_Types].xml', data:enc.encode(X + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>')},
+    {name:'_rels/.rels', data:enc.encode(X + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`)},
+    {name:'xl/workbook.xml', data:enc.encode(X + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${REL}"><sheets><sheet name="${xmlEsc(sheet)}" sheetId="1" r:id="rId1"/></sheets></workbook>`)},
+    {name:'xl/_rels/workbook.xml.rels', data:enc.encode(X + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`)},
+    {name:'xl/worksheets/sheet1.xml', data:enc.encode(sheetXml)}
+  ]);
+}
+
+// --- readers: .xlsx (zip + XML) and .csv ---
+function readZip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf), out = {};
+  let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('This is not a valid .xlsx file.');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  for (let i = 0; i < n; i++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl));
+    const start = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+    out[name] = {method, data:u8.subarray(start, start + csize)};
+    p += 46 + nl + el + cl;
+  }
+  return out;
+}
+async function zipText(entry) {
+  if (!entry) return '';
+  if (entry.method === 0) return new TextDecoder().decode(entry.data);
+  if (entry.method === 8 && typeof DecompressionStream !== 'undefined') {
+    return await new Response(new Blob([entry.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  }
+  throw new Error('This browser cannot open compressed .xlsx files. Please save the sheet as CSV and import that instead.');
+}
+async function readXlsx(file) {
+  const z = readZip(await file.arrayBuffer()), dp = new DOMParser(), parse = t => dp.parseFromString(t, 'application/xml');
+  const ss = [], sst = await zipText(z['xl/sharedStrings.xml']);
+  if (sst) parse(sst).querySelectorAll('si').forEach(si => ss.push([...si.querySelectorAll('t')].map(t => t.textContent).join('')));
+  const path = z['xl/worksheets/sheet1.xml'] ? 'xl/worksheets/sheet1.xml' : Object.keys(z).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];
+  if (!path) throw new Error('No worksheet found in this file.');
+  const rows = [];
+  parse(await zipText(z[path])).querySelectorAll('sheetData > row').forEach(row => {
+    const r = [];
+    row.querySelectorAll('c').forEach(c => {
+      const col = colIndex((c.getAttribute('r') || 'A1').replace(/\d+/g, '')), t = c.getAttribute('t');
+      let v = '';
+      if (t === 'inlineStr') v = [...c.querySelectorAll('t')].map(x => x.textContent).join('');
+      else { const ve = c.querySelector('v'), raw = ve ? ve.textContent : ''; v = t === 's' ? (ss[+raw] ?? '') : raw; }
+      r[col] = v;
+    });
+    rows.push(r);
+  });
+  return rows;
+}
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, '');
+  const first = text.split(/\r?\n/)[0] || '', delim = first.split(';').length > first.split(',').length ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === delim) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; rows.push(row); row = []; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+// Table (first row = headers) -> cell objects. Column names are matched flexibly.
+const HEAD_MAP = {
+  location_code:['location code','location_code','location','code'], name:['cell name','name','cell line','cell','cell_name'],
+  passage:['passage','p'], stored_by:['stored by','stored_by','by','person'], storage_date:['storage date','storage_date','date'],
+  supervisor:['supervisor','gv'], notes:['notes','note'], rank:['rank'], floor:['floor'], position:['position','pos']
+};
+function tableToCells(rows) {
+  const head = (rows[0] || []).map(h => String(h ?? '').trim().toLowerCase()), idx = {};
+  for (const k in HEAD_MAP) idx[k] = head.findIndex(h => HEAD_MAP[k].includes(h));
+  if (idx.name < 0) throw new Error('Cannot find a "Cell name" column in the first row.');
+  return rows.slice(1).filter(r => r.some(c => String(c ?? '').trim())).map(r => {
+    const g = k => idx[k] >= 0 ? String(r[idx[k]] ?? '').trim() : '';
+    let code = g('location_code').toUpperCase();
+    if (!code && idx.rank >= 0) { const rk = RANKS.find(x => x.name.toLowerCase() === g('rank').toLowerCase() || x.code === g('rank').toUpperCase()); if (rk) code = locationCode(rk.code, +g('floor'), +g('position')); }
+    let d = g('storage_date');
+    if (/^\d{5}$/.test(d)) d = new Date(Date.UTC(1899, 11, 30) + (+d) * 864e5).toISOString().slice(0, 10);   // Excel date number
+    else { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(d); if (m && +m[2] <= 12) d = `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+    return {location_code:code, name:g('name'), passage:g('passage'), stored_by:g('stored_by'), storage_date:d, supervisor:g('supervisor'), notes:g('notes')};
+  });
+}
+// Save a table as Excel / CSV / JSON
+function saveTable(kind, base, head, rows, json) {
+  const name = `${base}_${stamp()}`;
+  if (kind === 'xlsx') downloadBlob(makeXlsx(head, rows, base.includes('tracking') ? 'Log' : 'Cells'), name + '.xlsx');
+  else if (kind === 'csv') downloadBlob(toCsvBlob(head, rows), name + '.csv');
+  else downloadBlob(new Blob([JSON.stringify(json || rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]]))), null, 1)], {type:'application/json'}), name + '.json');
+}
+
+/* =========================================================
+   IMPORT DATA: .xlsx, .csv or .json (merge, never overwrites occupied positions)
+   ========================================================= */
+function openImport() {
+  if (!getUser()) { openLogin(openImport); return; }
+  if (!isAdmin()) { toast('Only admin can import data.'); return; }
+  $id('importFile').click();
+}
+$id('importFile').addEventListener('change', async e => {
+  const file = e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  if (!isAdmin()) { toast('Only admin can import data.'); return; }
+  const done = html => { showDlg(html + '<div class="actions"><button id="bOk">Close</button></div>'); $id('bOk').onclick = () => $id('dlg').close(); };
+  let arr;
+  try {
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (ext === 'json') { arr = JSON.parse(await file.text()); if (!Array.isArray(arr)) throw new Error('The JSON file must contain a list of cells.'); }
+    else if (ext === 'csv') arr = tableToCells(parseCsv(await file.text()));
+    else if (ext === 'xlsx') arr = tableToCells(await readXlsx(file));
+    else throw new Error('Please choose a .xlsx, .csv or .json file.');
+  } catch (err) { done('<h2>Import failed</h2><p>' + esc(err.message || 'The file could not be read.') + '</p>'); return; }
+  const CODE_RE = /^(Y|R|BL|W|G|BR)-F0[1-5]-P(0[1-9]|1\d|2[0-5])$/;
+  const have = new Set(Object.keys(byCode)), t = Date.now(), toAdd = [];
+  const skipped = [], invalid = [];
+  arr.forEach((c, i) => {
+    if (!c || !CODE_RE.test(c.location_code) || !String(c.name ?? '').trim()) { invalid.push(c?.location_code || '?'); return; }
+    if (have.has(c.location_code)) { skipped.push(c.location_code); return; }   // never overwrite
+    have.add(c.location_code);
+    toAdd.push({id:t + i, location_code:c.location_code, name:canonicalName(String(c.name).trim()), passage:String(c.passage ?? '').trim(),
+               stored_by:titleCase(String(c.stored_by ?? '').trim()), storage_date:String(c.storage_date ?? '').trim(), notes:String(c.notes ?? '').trim(), supervisor:String(c.supervisor ?? '').trim(), media:''});
+  });
+  if (toAdd.length) {
+    showDlg('<h2>Importing…</h2><p class="note">Uploading cells to cloud database, please wait…</p>');
+    try {
+      await window.fbSaveCells(toAdd);
+      await addLog(toAdd.map(item => logEntry('ADD', item.location_code, item, getUser())));
+    } catch (err) {
+      done('<h2>Import failed</h2><p>' + esc(err.message || 'Could not save to cloud database.') + '</p>');
+      return;
+    }
+  }
+  done(`<h2>Import finished</h2><p><b>${toAdd.length}</b> cells added.</p>` +
+    (skipped.length ? `<p><b>${skipped.length}</b> skipped because the position is already occupied:<br><small>${esc(skipped.join(', '))}</small></p>` : '') +
+    (invalid.length ? `<p><b>${invalid.length}</b> invalid rows ignored (bad location code or empty cell name).</p>` : ''));
+});
+
+/* =========================================================
+   EXPORT DATA: choose Excel (.xlsx), CSV or JSON
+   ========================================================= */
+const CELL_HEAD = ['Rank', 'Floor', 'Position', 'Location code', 'Cell name', 'Passage', 'Stored by', 'Storage date', 'Supervisor', 'Notes'];
+const cellRow = c => { const [rc, f, p] = c.location_code.split('-'); return [findRank(rc)?.name ?? rc, +f.slice(1), +p.slice(1), c.location_code, c.name, c.passage || '', c.stored_by || '', c.storage_date || '', c.supervisor || '', c.notes || '']; };
+function exportData() {
+  const list = getList().slice().sort((a, b) => a.location_code.localeCompare(b.location_code));
+  if (!list.length) { toast('Nothing to export yet.'); return; }
+  showDlg(`<h2>Export data</h2><p class="note">${list.length} cells. Choose a file format:</p>
+    <div class="actions"><button class="ok" id="exX">Excel (.xlsx)</button><button id="exC">CSV</button><button id="exJ">JSON</button></div>
+    <p class="note">All three can be loaded again with Import data.</p>`);
+  const json = list.map(({id, media, ...c}) => c);
+  $id('exX').onclick = () => { saveTable('xlsx', 'labcell_data', CELL_HEAD, list.map(cellRow)); toast('Excel file downloaded.'); };
+  $id('exC').onclick = () => { saveTable('csv', 'labcell_data', CELL_HEAD, list.map(cellRow)); toast('CSV file downloaded.'); };
+  $id('exJ').onclick = () => { saveTable('json', 'labcell_data', CELL_HEAD, list.map(cellRow), json); toast('JSON file downloaded.'); };
+}
+
+/* =========================================================
+   CELL NAMES: ATCC suggestions + one spelling per cell (so counting and sorting stay clean)
+   ========================================================= */
+// Common cell lines [name, ATCC catalog no.] shown as suggestions (typed from memory: please double-check on atcc.org).
+// Add your own lines here, one per row.
+const ATCC = [
+  ['4T1','CRL-2539'], ['A375','CRL-1619'], ['A431','CRL-1555'], ['A549','CCL-185'], ['BT-549','HTB-122'], ['BxPC-3','CRL-1687'],
+  ['Caco-2','HTB-37'], ['Calu-3','HTB-55'], ['CHO-K1','CCL-61'], ['COS-7','CRL-1651'], ['DU 145','HTB-81'], ['HCT116','CCL-247'],
+  ['HeLa','CCL-2'], ['HEK293','CRL-1573'], ['HEK293T','CRL-3216'], ['HepG2','HB-8065'], ['HL-60','CCL-240'], ['HT-29','HTB-38'],
+  ['Jurkat','TIB-152'], ['K-562','CCL-243'], ['L-929','CCL-1'], ['LNCaP','CRL-1740'], ['MCF-7','HTB-22'], ['MCF 10A','CRL-10317'],
+  ['MDA-MB-231','HTB-26'], ['MDA-MB-468','HTB-132'], ['MDCK','CCL-34'], ['MIA PaCa-2','CRL-1420'], ['NCI-H1299','CRL-5803'],
+  ['NCI-H1975','CRL-5908'], ['NCI-H460','HTB-177'], ['NIH/3T3','CRL-1658'], ['PANC-1','CRL-1469'], ['PC-3','CRL-1435'],
+  ['Raji','CCL-86'], ['RAW 264.7','TIB-71'], ['SH-SY5Y','CRL-2266'], ['SK-BR-3','HTB-30'], ['SW480','CCL-228'], ['SW620','CCL-227'],
+  ['T-47D','HTB-133'], ['THP-1','TIB-202'], ['U-87 MG','HTB-14'], ['U2OS','CRL-96'], ['Vero','CCL-81']
+];
+// Short names / typos that mean the same line (key without spaces, dashes, dots)
+const NAME_ALIAS = {h1299:'ncih1299', h460:'ncih460', h1975:'ncih1975', '293t':'hek293t', '293':'hek293', mb231:'mdamb231', mamdb231:'mdamb231', mammdb231:'mdamb231'};
+
+const baseKey = n => norm(n).replace(/[\s\-._\/]+/g, '');   // "RAW 264.7" and "raw264.7" -> same key
+const nameKey = n => { const k = baseKey(n); return NAME_ALIAS[k] || k; };
+const ATCC_BY_KEY = Object.fromEntries(ATCC.map(([n, no]) => [nameKey(n), {name:n, no}]));
+
+// One row per cell name (all spellings merged). The ATCC spelling wins, otherwise the most used one.
+function statData() {
+  const groups = {};
+  Object.values(byCode).forEach(c => {
+    const k = nameKey(c.name), g = groups[k] || (groups[k] = {key:k, names:{}, total:0, ranks:{}});
+    g.names[c.name] = (g.names[c.name] || 0) + 1; g.total++;
+    const rc = c.location_code.split('-')[0]; g.ranks[rc] = (g.ranks[rc] || 0) + 1;
+  });
+  return Object.values(groups).map(g => {
+    const top = Object.entries(g.names).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+    return {key:g.key, name:ATCC_BY_KEY[g.key]?.name || top, variants:Object.keys(g.names), total:g.total, ranks:g.ranks};
+  });
+}
+const canonicalName = n => { const k = nameKey(n), hit = statData().find(r => r.key === k); return hit ? hit.name : (ATCC_BY_KEY[k]?.name || String(n).trim()); };
+
+// Names to suggest: already in the tank first, then ATCC lines
+function nameOptions() {
+  const used = statData(), have = new Set(used.map(r => r.key));
+  return used.map(r => ({n:r.name, l:`in tank: ${r.total}` + (ATCC_BY_KEY[r.key] ? ' · ATCC ' + ATCC_BY_KEY[r.key].no : '')}))
+    .concat(ATCC.filter(([n]) => !have.has(nameKey(n))).map(([n, no]) => ({n, l:'ATCC ' + no})))
+    .sort((a, b) => a.n.localeCompare(b.n));
+}
+// Small list under a "Cell name" box: appears only after you type, names that START with your letters come first
+function attachSuggest(input) {
+  const box = document.createElement('div'); box.className = 'sugg'; box.hidden = true;
+  input.insertAdjacentElement('afterend', box);
+  const render = () => {
+    const q = baseKey(input.value);
+    if (!q) { box.hidden = true; return; }
+    const all = nameOptions(), starts = all.filter(o => baseKey(o.n).startsWith(q)), inside = all.filter(o => !baseKey(o.n).startsWith(q) && baseKey(o.n).includes(q));
+    const list = [...starts, ...inside].slice(0, 30);
+    if (!list.length || (list.length === 1 && list[0].n === input.value.trim())) { box.hidden = true; return; }
+    box.innerHTML = list.map(o => `<button type="button" data-n="${esc(o.n)}"><b>${esc(o.n)}</b><small>${esc(o.l)}</small></button>`).join('');
+    box.scrollTop = 0; box.hidden = false;
+  };
+  input.addEventListener('input', render);
+  input.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 250));
+  box.addEventListener('mousedown', e => e.preventDefault());   // keep the keyboard open while tapping
+  box.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b) { input.value = b.dataset.n; box.hidden = true; } });
+}
+function refreshNames() {
+  const el = $id('nameList'); if (!el) return;
+  const used = statData(), have = new Set(used.map(r => r.key));
+  const opts = used.map(r => ({n:r.name, l:`in tank: ${r.total}` + (ATCC_BY_KEY[r.key] ? ' · ATCC ' + ATCC_BY_KEY[r.key].no : '')}))
+    .concat(ATCC.filter(([n]) => !have.has(nameKey(n))).map(([n, no]) => ({n, l:'ATCC ' + no})))
+    .sort((a, b) => a.n.localeCompare(b.n));
+  el.innerHTML = opts.map(o => `<option value="${esc(o.n)}" label="${esc(o.l)}"></option>`).join('');
+}
+
+// Rename every stored cell to its standard spelling and tidy "Stored by" capitals (asks first)
+function standardizeNames() {
+  if (!getUser()) { openLogin(standardizeNames); return; }
+  const groups = statData().filter(r => r.variants.some(v => v !== r.name));
+  const map = Object.fromEntries(groups.map(r => [r.key, r.name]));
+  const nameCount = Object.values(byCode).filter(c => map[nameKey(c.name)] && c.name !== map[nameKey(c.name)]).length;
+  const people = Object.values(byCode).filter(c => c.stored_by && titleCase(c.stored_by) !== c.stored_by).length;
+  if (!nameCount && !people) { toast('Everything is already standard.'); return; }
+  showDlg(`<h2>Standardize?</h2>
+    ${nameCount ? `<p><b>${nameCount}</b> cell name${nameCount > 1 ? 's' : ''} will be renamed:</p><div class="pk-sum" style="max-height:200px">${groups.map(r => `<div>${r.variants.filter(v => v !== r.name).map(esc).join(', ')} → <b>${esc(r.name)}</b></div>`).join('')}</div>` : ''}
+    ${people ? `<p><b>${people}</b> "Stored by" name${people > 1 ? 's' : ''} will be written as Title Case (e.g. MAI CHI → Mai Chi).</p>` : ''}
+    <p class="err" id="dlgErr"></p>
+    <div class="actions"><button class="ok" id="bStd">Yes, apply</button><button id="bStdNo">Cancel</button></div>`);
+  $id('bStd').onclick = async () => {
+    const btn = $id('bStd'); btn.disabled = true; btn.textContent = 'Applying…';
+    try {
+      const updated = getList().map(c => ({...c, name:map[nameKey(c.name)] || c.name, stored_by:titleCase(c.stored_by || '')}));
+      await window.fbSaveCells(updated);
+      $id('dlg').close(); toast('Done.');
+    } catch (err) {
+      $id('dlgErr').textContent = 'Failed: ' + (err.message || 'Check permissions.');
+      btn.disabled = false; btn.textContent = 'Yes, apply';
+    }
+  };
+  $id('bStdNo').onclick = () => openStats();
+}
+
+/* =========================================================
+   EXCEL-STYLE COLUMN FILTER: a small popup with search + tick boxes
+   ========================================================= */
+function closeFPop() { document.querySelectorAll('.fpop').forEach(e => e.remove()); }
+document.addEventListener('mousedown', e => { if (!e.target.closest('.fpop') && !e.target.closest('.fbtn')) closeFPop(); });
+const sortVals = vals => [...new Set(vals)].sort((a, b) => { const x = parseFloat(a), y = parseFloat(b); return isNaN(x) || isNaN(y) ? String(a).localeCompare(b) : x - y; });
+
+// values: every value of the column; current: Set of ticked values or null (= all); apply(newSetOrNull)
+function openColFilter(btn, values, current, apply, sort) {
+  closeFPop();
+  const pop = document.createElement('div'); pop.className = 'fpop';
+  const lab = {text:['Sort A → Z', 'Sort Z → A'], num:['Sort smallest → largest', 'Sort largest → smallest'], time:['Sort oldest → newest', 'Sort newest → oldest']}[sort ? sort.kind : 'text'];
+  pop.innerHTML = (sort ? `<div class="fsort"><button type="button" data-a="asc" class="${sort.dir === 1 ? 'on' : ''}">${lab[0]}</button><button type="button" data-a="desc" class="${sort.dir === -1 ? 'on' : ''}">${lab[1]}</button></div>` : '') + `<input class="fq" placeholder="Search…" autocomplete="off">
+    <div class="frow"><button type="button" data-a="all">Select all</button><button type="button" data-a="none">Clear</button></div>
+    <div class="flist">${values.map(v => `<label><input type="checkbox" value="${esc(v)}" ${!current || current.has(v) ? 'checked' : ''}><span>${esc(v)}</span></label>`).join('')}</div>
+    <div class="fact"><button type="button" class="ok" data-a="ok">OK</button><button type="button" data-a="cancel">Cancel</button></div>`;
+  $id('dlg').appendChild(pop);
+  const r = btn.getBoundingClientRect();
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 266)) + 'px';
+  pop.style.top = Math.max(8, Math.min(r.bottom + 4, innerHeight - 430)) + 'px';
+  const boxes = () => [...pop.querySelectorAll('.flist input')], shown = () => boxes().filter(b => !b.parentElement.hidden);
+  pop.querySelector('.fq').oninput = e => { const q = norm(e.target.value); boxes().forEach(b => { b.parentElement.hidden = !!q && !norm(b.value).includes(q); }); };
+  pop.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a === 'all') shown().forEach(b => b.checked = true);
+    else if (a === 'none') shown().forEach(b => b.checked = false);
+    else if (a === 'cancel') closeFPop();
+    else if (a === 'asc' || a === 'desc') { closeFPop(); sort.set(a === 'asc' ? 1 : -1); }
+    else if (a === 'ok') { const on = boxes().filter(b => b.checked).map(b => b.value); closeFPop(); apply(on.length === values.length ? null : new Set(on)); }
+  };
+  pop.querySelector('.fq').focus();
+}
+
+/* =========================================================
+   STATISTICS: how many stocks of each cell name (all ranks). Click a title to sort, ▾ to filter.
+   ========================================================= */
+let statSort = {col:'total', dir:-1}, statFilter = {};
+const statCols = () => [['name', 'Cell name'], ['total', 'Total'], ...RANKS.map(r => [r.code, r.name])];
+const statShow = (r, k) => k === 'name' ? r.name : k === 'total' ? String(r.total) : (r.ranks[k] ? String(r.ranks[k]) : '–');
+function openStats() {
+  const dlg = showDlg(`<h2>Statistics by cell name</h2><p class="note" id="stInfo"></p>
+    <input id="st_q" placeholder="Search a cell name, e.g. raw 264.7" autocomplete="off">
+    <div class="logwrap"><table class="logtbl"><thead id="stHead"></thead><tbody id="stBody"></tbody><tfoot id="stFoot"></tfoot></table></div>
+    <div class="actions"><button id="stStd">Standardize names</button></div>`);
+  dlg.style.width = 'min(940px,96vw)';
+  $id('st_q').oninput = drawStats; $id('stStd').onclick = standardizeNames;
+  drawStats(); $id('st_q').focus();
+}
+function drawStats() {
+  const q = baseKey($id('st_q').value), {col, dir} = statSort, all = statData(), cols = statCols();
+  const rows = all.filter(r => (!q || r.key.includes(q)) && cols.every(([k]) => !statFilter[k] || statFilter[k].has(statShow(r, k))));
+  const val = r => col === 'name' ? r.name : col === 'total' ? r.total : (r.ranks[col] || 0);
+  rows.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir || a.name.localeCompare(b.name); });
+  $id('stHead').innerHTML = `<tr><th>No.</th>${cols.map(([k, t]) => `<th class="sortable" data-k="${k}">${t}<button type="button" class="fbtn${statFilter[k] ? ' on' : ''}${k === col ? ' sorted' : ''}" data-f="${k}" title="Sort / filter">${k === col ? (dir > 0 ? '↑' : '↓') : '▾'}</button></th>`).join('')}</tr>`;
+  $id('stBody').innerHTML = rows.length ? rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td class="num"><b>${r.total}</b></td>${RANKS.map(k => `<td class="num">${r.ranks[k.code] || '–'}</td>`).join('')}</tr>`).join('') : '<tr><td colspan="9" class="note">No cell found.</td></tr>';
+  const sum = rows.reduce((a, r) => a + r.total, 0), filtered = Object.keys(statFilter).length > 0;
+  $id('stFoot').innerHTML = `<tr><th></th><th>Total (${rows.length})</th><th class="num">${sum}</th>${RANKS.map(k => `<th class="num">${rows.reduce((a, r) => a + (r.ranks[k.code] || 0), 0) || '–'}</th>`).join('')}</tr>`;
+  $id('stInfo').innerHTML = (q || filtered ? `${rows.length} of ${all.length} cell names shown: <b>${sum}</b> stock${sum === 1 ? '' : 's'} (all ranks). ` : `${all.length} cell names, <b>${sum}</b> stocks in all ranks. `) +
+    (filtered ? '<button class="linkbtn" id="stClr">Clear filters</button>' : 'Click a title to sort, ▾ to filter.');
+  if (filtered) $id('stClr').onclick = () => { statFilter = {}; drawStats(); };
+  $id('stHead').querySelectorAll('.sortable').forEach(th => th.onclick = e => {
+    if (e.target.closest('.fbtn')) return;
+    statSort = {col:th.dataset.k, dir:statSort.col === th.dataset.k ? -statSort.dir : (th.dataset.k === 'name' ? 1 : -1)}; drawStats();
+  });
+  $id('stHead').querySelectorAll('.fbtn').forEach(b => b.onclick = () => {
+    const k = b.dataset.f;
+    openColFilter(b, sortVals(all.map(r => statShow(r, k))), statFilter[k], set => { if (set) statFilter[k] = set; else delete statFilter[k]; drawStats(); },
+      {kind:k === 'name' ? 'text' : 'num', dir:statSort.col === k ? statSort.dir : 0, set:d => { statSort = {col:k, dir:d}; drawStats(); }});
+  });
+}
+
+/* =========================================================
+   TRACKING LOG (every ADD and TAKE is recorded in Firestore with real time and who did it)
+   ========================================================= */
+let logList = [];
+const getLog = () => logList;
+async function addLog(rows) {
+  try { await window.fbAddLogs(rows); }
+  catch (e) { toast('Could not save the tracking log.'); }
+}
+const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+const fmtDT = t => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(t || ''); return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}` : (t || '–'); };
+const logEntry = (action, code, s, by, n2_level = '') => ({time:nowLocal(), action, location_code:code, name:s.name, passage:s.passage || '', stored_by:s.stored_by || '', supervisor:s.supervisor || '', by, n2_level, note:s.notes || ''});
+
+const LOG_COLS = ['Time', 'Action', 'Cell', 'Passage', 'Stored by', 'Supervisor', 'Location', 'By', 'N₂ level', 'Note'];
+const logRowOf = r => [fmtDT(r.time), r.action, r.name, fmtPassage(r.passage), r.stored_by || '', r.supervisor || '', r.location_code, r.by || '', r.n2_level || '', r.note ?? (byCode[r.location_code]?.name === r.name ? byCode[r.location_code].notes : '') ?? ''];
+const logVal = (r, i) => (i === 0 ? r[0].slice(0, 10) : String(r[i])) || '(blank)';   // Time is filtered by date
+let logShown = [], logFilter = {}, logSort = {col:null, dir:1};
+function openLog() {
+  logFilter = {}; logSort = {col:null, dir:1};
+  const dlg = showDlg(`<h2>Tracking log</h2><p class="note" id="logInfo"></p>
+    <div class="logwrap"><table class="logtbl"><thead id="logHead"></thead><tbody id="logBody"></tbody></table></div>
+    <div class="actions"><span style="align-self:center;font-weight:800">Download:</span><button class="ok" id="lgX">Excel (.xlsx)</button><button id="lgC">CSV</button><button id="lgJ">JSON</button></div>`);
+  dlg.style.width = 'min(1060px,96vw)';
+  const head = ['No.', ...LOG_COLS], rowsOut = () => logShown.map((r, i) => [i + 1, ...r]);
+  $id('lgX').onclick = () => saveTable('xlsx', 'labcell_tracking', head, rowsOut());
+  $id('lgC').onclick = () => saveTable('csv', 'labcell_tracking', head, rowsOut());
+  $id('lgJ').onclick = () => saveTable('json', 'labcell_tracking', head, rowsOut());
+  drawLogBody();
+}
+function drawLogBody() {
+  const all = getLog().slice().reverse().map(r => Object.assign(logRowOf(r), {t:r.time}));   // newest first
+  logShown = all.filter(r => LOG_COLS.every((c, i) => !logFilter[i] || logFilter[i].has(logVal(r, i))));
+  if (logSort.col !== null) {
+    const c = logSort.col;
+    logShown.sort((a, b) => (c === 0 ? String(a.t).localeCompare(String(b.t)) : String(a[c]).localeCompare(String(b[c]), undefined, {numeric:true, sensitivity:'base'})) * logSort.dir);
+  }
+  $id('logHead').innerHTML = `<tr><th>No.</th>${LOG_COLS.map((c, i) => `<th>${c}<button type="button" class="fbtn${logFilter[i] ? ' on' : ''}${logSort.col === i ? ' sorted' : ''}" data-f="${i}" title="Sort / filter">${logSort.col === i ? (logSort.dir > 0 ? '↑' : '↓') : '▾'}</button></th>`).join('')}</tr>`;
+  $id('logBody').innerHTML = logShown.length
+    ? logShown.map((r, i) => `<tr data-code="${esc(r[6])}"><td>${i + 1}</td>` + r.map((v, j) => `<td${j === 1 ? ` class="a-${String(v).toLowerCase()}"` : j === 9 ? ' class="lognote"' : ''}>${esc(v)}</td>`).join('') + '</tr>').join('')
+    : '<tr><td colspan="11" class="note">No records.</td></tr>';
+  $id('logBody').onclick = e => { const tr = e.target.closest('tr[data-code]'); if (tr) { $id('dlg').close(); jumpTo(tr.dataset.code); } };   // click a row -> go to that position
+  const filtered = Object.keys(logFilter).length > 0;
+  $id('logInfo').innerHTML = `${logShown.length} of ${all.length} records, synced with lab cloud database. Click a row to go to its position. Downloads include only the rows shown. ` + (filtered ? '<button class="linkbtn" id="lgClr">Clear filters</button>' : '');
+  if (filtered) $id('lgClr').onclick = () => { logFilter = {}; drawLogBody(); };
+  $id('logHead').querySelectorAll('.fbtn').forEach(b => b.onclick = () => {
+    const i = +b.dataset.f;
+    openColFilter(b, sortVals(all.map(r => logVal(r, i))), logFilter[i], set => { if (set) logFilter[i] = set; else delete logFilter[i]; drawLogBody(); },
+      {kind:i === 0 ? 'time' : 'text', dir:logSort.col === i ? logSort.dir : 0, set:d => { logSort = {col:i, dir:d}; drawLogBody(); }});
+  });
+}
+
+/* =========================================================
+   LOGIN (top right) via Firebase Authentication.
+   ========================================================= */
+const ADMIN_EMAILS = ['mariamaichi11212000@gmail.com'];
+let currentUser = null;
+let memberNames = {}; // email (lowercase) -> display name set by admin
+
+const isAdmin = () => !!(currentUser && currentUser.email && ADMIN_EMAILS.includes(currentUser.email.trim().toLowerCase()));
+const getUser = () => {
+  if (!currentUser) return '';
+  const em = (currentUser.email || '').trim().toLowerCase();
+  if (em && memberNames[em]) return memberNames[em];
+  return currentUser.displayName || (em ? em.split('@')[0] : '');
+};
+
+async function authenticate(email, password) {
+  const user = await window.fbSignIn(email, password);
+  currentUser = user;
+  return {name: getUser()};
+}
+
+function drawUser() {
+  const u = getUser();
+  const admin = isAdmin();
+  $id('loginbox').innerHTML = u ? `<span>Hi, <b>${esc(u)}</b>${admin ? ' <small style="opacity:.75">(Admin)</small>' : ''}</span><button class="loginbtn" onclick="logout()">Logout</button>`
+                                : `<button class="loginbtn" onclick="openLogin()">Login</button>`;
+  if ($id('btnImport')) $id('btnImport').hidden = !admin;
+  if ($id('btnMembers')) $id('btnMembers').hidden = !admin;
+}
+
+function openMembers() {
+  if (!isAdmin()) { toast('Admin access only.'); return; }
+  const dlg = showDlg(`<h2>Manage members</h2>
+    <p class="note">Assign a display name to each member email. When they log in, the website and tracking log will show this name instead of their email.</p>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;align-items:end;margin-top:8px">
+      <div><label for="m_email" style="margin:0 0 4px">Email *</label><input id="m_email" type="email" placeholder="member@usth.edu.vn"></div>
+      <div><label for="m_name" style="margin:0 0 4px">Display name *</label><input id="m_name" type="text" placeholder="e.g. Mai Chi"></div>
+      <button class="ok" id="bAddMember" style="height:44px;padding:0 16px;border-radius:16px;font-weight:800;border:2px solid var(--primary-line);background:var(--primary)">Save</button>
+    </div>
+    <p class="err" id="mErr"></p>
+    <div id="memberList" style="max-height:260px;overflow:auto;margin-top:6px"></div>
+    <div class="actions"><button id="bCloseMembers">Close</button></div>`);
+  drawMemberList();
+  const saveMember = async () => {
+    const email = $id('m_email').value.trim().toLowerCase();
+    const name = $id('m_name').value.trim();
+    if (!email || !email.includes('@')) { $id('mErr').textContent = 'Please enter a valid email.'; return; }
+    if (!name) { $id('mErr').textContent = 'Please enter a display name.'; return; }
+    $id('mErr').textContent = '';
+    const btn = $id('bAddMember'); btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      await window.fbSaveMember(email, name);
+      $id('m_email').value = '';
+      $id('m_name').value = '';
+      toast('Member name saved.');
+    } catch (err) {
+      $id('mErr').textContent = 'Failed to save: ' + (err.message || 'Check permissions.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Save';
+    }
+  };
+  $id('bAddMember').onclick = saveMember;
+  [$id('m_email'), $id('m_name')].forEach(inp => inp.onkeydown = e => { if (e.key === 'Enter') saveMember(); });
+  $id('bCloseMembers').onclick = () => dlg.close();
+}
+
+function drawMemberList() {
+  const box = $id('memberList');
+  if (!box) return;
+  const entries = Object.entries(memberNames).sort((a, b) => a[1].localeCompare(b[1]));
+  if (!entries.length) {
+    box.innerHTML = '<p class="note" style="text-align:center;padding:12px 0">No member names configured yet.</p>';
+    return;
+  }
+  box.innerHTML = entries.map(([email, name]) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)">
+      <div style="min-width:0;overflow:hidden;text-overflow:ellipsis">
+        <b>${esc(name)}</b><br><small style="color:var(--muted)">${esc(email)}</small>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button type="button" data-edit-em="${esc(email)}" style="padding:5px 12px;border-radius:99px;border:1px solid var(--btn-line);background:#fff;font-weight:700;font-size:.82rem">Edit</button>
+        <button type="button" data-del-em="${esc(email)}" style="padding:5px 12px;border-radius:99px;border:1px solid #ffb9b3;background:#ffe0dd;font-weight:700;font-size:.82rem">Delete</button>
+      </div>
+    </div>`).join('');
+  box.querySelectorAll('[data-edit-em]').forEach(btn => {
+    btn.onclick = () => {
+      const em = btn.dataset.editEm;
+      $id('m_email').value = em;
+      $id('m_name').value = memberNames[em] || '';
+      $id('m_name').focus();
+    };
+  });
+  box.querySelectorAll('[data-del-em]').forEach(btn => {
+    btn.onclick = async () => {
+      const em = btn.dataset.delEm;
+      try {
+        await window.fbDeleteMember(em);
+        toast('Member removed.');
+      } catch (err) {
+        toast('Error: ' + (err.message || 'Could not remove.'));
+      }
+    };
+  });
+}
+function openLogin(after) {
+  const dlg = showDlg(`<h2>Lab Member Login</h2>
+    <p class="note">Sign in with your registered lab email and password to add, edit, or take out cells.</p>
+    <label for="u_name">Email *</label><input id="u_name" type="email" placeholder="name@usth.edu.vn" autocomplete="username">
+    <label for="u_pass">Password *</label><input id="u_pass" type="password" autocomplete="current-password">
+    <p class="err" id="dlgErr"></p>
+    <div class="actions"><button class="ok" id="bLogin">Login</button><button id="bLoginCancel">Cancel</button></div>`);
+  const go = async () => {
+    const n = $id('u_name').value.trim(), p = $id('u_pass').value;
+    if (!n || !p) { $id('dlgErr').textContent = 'Please enter both email and password.'; return; }
+    const btn = $id('bLogin'); btn.disabled = true; btn.textContent = 'Signing in…';
+    try {
+      await authenticate(n, p);
+    } catch (e) {
+      $id('dlgErr').textContent = 'Invalid email or password.';
+      btn.disabled = false; btn.textContent = 'Login';
+      return;
+    }
+    dlg.close(); drawUser(); toast('Logged in.'); if (typeof after === 'function') after();
+  };
+  $id('bLogin').onclick = go;
+  $id('bLoginCancel').onclick = () => dlg.close();
+  [$id('u_name'), $id('u_pass')].forEach(i => i.onkeydown = e => { if (e.key === 'Enter') go(); });
+  $id('u_name').focus();
+}
+async function logout() {
+  if (window.fbSignOut) await window.fbSignOut();
+  currentUser = null;
+  if (takeMode) exitTake();
+  drawUser(); toast('Logged out.');
+}
+
+/* =========================================================
+   TAKE OUT: browse the full cell pages, click cells to put them in the cart,
+   open the cart, then take out (with a confirmation screen). The time is the real time.
+   ========================================================= */
+let takeMode = false, takeSel = new Set(), clockTimer = null;
+
+// A live clock that cannot be edited
+function liveClock(id) {
+  const tick = () => {
+    const el = $id(id);
+    if (!el) { clearInterval(clockTimer); return; }
+    el.textContent = new Date().toLocaleString('en-GB', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}).replace(',', '');
+  };
+  clearInterval(clockTimer); tick(); clockTimer = setInterval(tick, 1000);
+}
+
+function startTake() {
+  if (!getUser()) { openLogin(startTake); return; }   // "By" comes from the logged-in name
+  takeMode = true; takeSel = new Set();
+  const [rc, fl] = location.hash.replace(/^#\/?/, '').split('/');
+  if (findRank(rc) && +fl >= 1 && +fl <= FLOORS) route();            // already on a floor page: stay
+  else { const h = `#/${homeR}/${homeF}`; if (location.hash === h) route(); else location.hash = h; }
+}
+function exitTake() { takeMode = false; takeSel = new Set(); route(); }
+
+// Banner, cart button and body class (called after every page draw)
+function updateTakeUI() {
+  takeSel.forEach(c => { if (!byCode[c]) takeSel.delete(c); });
+  document.body.classList.toggle('taking', takeMode);
+  const bar = $id('takebar'), cb = $id('cartBtn');
+  bar.hidden = !takeMode; cb.hidden = !takeMode;
+  if (!takeMode) return;
+  bar.innerHTML = `Take-out mode: click a cell to add it to the cart. <button id="bExitTake">Exit</button>`;
+  $id('bExitTake').onclick = exitTake;
+  cb.innerHTML = `Take-out cart <b>${takeSel.size}</b>`;
+}
+
+const N2_LEVELS = ['Full (40L)', 'Above 20L', '20L left', 'Below 20L', '10L left', 'Below 10L'];
+let selectedN2Level = '';
+
+function renderN2Notice(val) {
+  if (val === '10L left') {
+    return `<div class="n2-notice warn-yellow">⚠️ Notice: 10L left. Please plan to refill liquid nitrogen soon.</div>`;
+  }
+  if (val === 'Below 10L') {
+    return `<div class="n2-notice warn-red">🚨 Critical alert: Below 10L! Please notify the person in charge to refill immediately.</div>`;
+  }
+  return '';
+}
+
+// Cart: every selected cell with full info, real time, who takes it, and remaining N2 level
+function openCart() {
+  const codes = [...takeSel].filter(c => byCode[c]).sort(), user = getUser();
+  const opts = '<option value="">-- Select remaining N₂ level --</option>' +
+    N2_LEVELS.map(lv => `<option value="${esc(lv)}"${lv === selectedN2Level ? ' selected' : ''}>${esc(lv)}</option>`).join('');
+  const dlg = showDlg(`<h2>Take-out cart</h2>` +
+    (codes.length ? `<div class="pk-sum" style="max-height:260px;padding:4px 10px">${codes.map(c => { const s = byCode[c], rk = c.split('-')[0];
+      return `<div class="cartitem ${rk}"><div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · ${fmtDate(s.storage_date)} · Supervisor: ${esc(s.supervisor) || '–'}<br><span class="cart-loc">${placeText(c)} (${c})</span></div><button data-rm="${c}">Remove</button></div>`; }).join('')}</div>`
+      : '<p class="note">The cart is empty. Close this window and click cells to add them.</p>') +
+    `<p>Time taken: <b id="c_now"></b> <small class="note">(real time, recorded automatically)</small></p>
+    <p>Taken by: ${user ? `<b>${esc(user)}</b>` : '<b style="color:#c0392b">not logged in</b> <button class="linkbtn" id="cSign">Login</button>'}</p>
+    <label for="c_n2">Remaining N₂ level *</label>
+    <select id="c_n2">${opts}</select>
+    <div id="c_n2_notice">${renderN2Notice(selectedN2Level)}</div>
+    <p class="err" id="dlgErr"></p>
+    <div class="actions"><button class="del" id="bCartTake" ${codes.length ? '' : 'disabled'}>Take out…</button><button id="bCartClear">Clear cart</button><button id="bCartClose">Keep selecting</button></div>`);
+  dlg.style.width = 'min(640px,94vw)';
+  liveClock('c_now');
+  $id('c_n2').onchange = e => {
+    selectedN2Level = e.target.value;
+    $id('c_n2_notice').innerHTML = renderN2Notice(selectedN2Level);
+    if (selectedN2Level) $id('dlgErr').textContent = '';
+  };
+  dlg.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { takeSel.delete(b.dataset.rm); updateTakeUI(); route(); openCart(); });
+  $id('bCartClear').onclick = () => { takeSel.clear(); updateTakeUI(); route(); openCart(); };
+  $id('bCartClose').onclick = () => dlg.close();
+  if (!user) $id('cSign').onclick = () => openLogin(openCart);
+  $id('bCartTake').onclick = () => {
+    if (!getUser()) { $id('dlgErr').textContent = 'Please login first: "Taken by" is required.'; return; }
+    if (!selectedN2Level) { $id('dlgErr').textContent = 'Please select the remaining N₂ level before taking out cells.'; $id('c_n2').focus(); return; }
+    confirmTake(codes, selectedN2Level);
+  };
+}
+
+function confirmTake(codes, n2Level) {
+  showDlg(`<h2>Confirm take out?</h2>
+    <p>You are about to take out <b>${codes.length}</b> cell${codes.length > 1 ? 's' : ''}:</p>
+    <div class="pk-sum" style="max-height:200px">${codes.map(c => { const s = byCode[c], rk = c.split('-')[0]; return `<div class="${rk}" style="margin:3px 0"><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · <span class="cart-loc" style="margin-top:0;padding:1px 8px;font-size:.78rem">${placeText(c)} (${c})</span></div>`; }).join('')}</div>
+    <p>Time: <b id="c_now2"></b><br>Taken by: <b>${esc(getUser())}</b><br>Remaining N₂ level: <b>${esc(n2Level)}</b></p>
+    ${renderN2Notice(n2Level)}
+    <p class="note">These positions become available again and the action is saved in the tracking log.</p>
+    <div class="actions"><button class="del" id="bYesTake">Yes, take out</button><button id="bBackTake">Back</button></div>`);
+  liveClock('c_now2');
+  $id('bYesTake').onclick = async () => {
+    const btn = $id('bYesTake'); btn.disabled = true; btn.textContent = 'Processing…';
+    try {
+      const by = getUser();
+      const rows = codes.map(c => logEntry('TAKE', c, byCode[c], by, n2Level));   // time = the moment you confirm
+      await window.fbDeleteCells(codes);
+      await addLog(rows);
+      $id('dlg').close(); toast(`${rows.length} cell${rows.length > 1 ? 's' : ''} taken out.`);
+      takeMode = false; takeSel = new Set(); selectedN2Level = ''; updateTakeUI();
+    } catch (err) {
+      toast('Error: ' + (err.message || 'Could not complete take out.'));
+      btn.disabled = false; btn.textContent = 'Yes, take out';
+    }
+  };
+  $id('bBackTake').onclick = openCart;
+}
+
+// Touch screens have no hover: tap the Rank / Floor crumb to open its menu (tap again to close)
+crumbs.addEventListener('click', e => {
+  if (!matchMedia('(hover: none)').matches) return;
+  const trigger = e.target.closest('.dd > button, .dd > .here');
+  if (!trigger) return;
+  e.preventDefault(); e.stopPropagation();
+  const dd = trigger.parentElement, was = dd.classList.contains('open');
+  crumbs.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open'));
+  if (!was) dd.classList.add('open');
+}, true);
+document.addEventListener('click', e => { if (!e.target.closest('.dd')) crumbs.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); });
+
+// Phones: shrink the text inside each small card until everything fits (so nothing ends with "…")
+function fitCards(root) {
+  const cards = (root || document).querySelectorAll('.pos.full, .pk-grid.ov div.taken, .pk-grid button.taken');
+  const phone = matchMedia('(max-width: 700px)').matches;
+  cards.forEach(card => {
+    card.style.removeProperty('--fs');
+    if (!phone) return;
+    let fs = 1;
+    const over = () => card.scrollHeight > card.clientHeight + 1 || [...card.children].some(e => e.scrollWidth > card.clientWidth + 1 || e.scrollHeight > card.clientHeight + 1);
+    while (over() && fs > 0.45) { fs = Math.round((fs - 0.05) * 100) / 100; card.style.setProperty('--fs', fs); }
+  });
+}
+let fitTimer = null;
+addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitCards(), 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCards());
+
+/* ---------- Navigation without page reload (uses the URL #hash) ---------- */
+function goto(rank, floor) { location.hash = rank ? `#/${rank}${floor ? '/' + floor : ''}` : '#/'; }
+function route() {
+  const [rc, fl] = location.hash.replace(/^#\/?/, '').split('/');
+  const rank = findRank(rc), floor = parseInt(fl, 10);
+  if (rank && floor >= 1 && floor <= FLOORS) showFloor(rank, floor);
+  else if (rank) showRank(rank);
+  else showHome();
+  updateTakeUI();
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange', route);
+route();
+drawUser();
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA-84eZy6qrb6jBQxKHtzXFYqff75dHQOM",
+    authDomain: "labcell-usth-nitostorage.firebaseapp.com",
+    projectId: "labcell-usth-nitostorage",
+    storageBucket: "labcell-usth-nitostorage.firebasestorage.app",
+    messagingSenderId: "107207780560",
+    appId: "1:107207780560:web:b68889576fc5395b7796d5",
+    measurementId: "G-B5W6DPV2HS"
+  };
+
+  const fbApp = initializeApp(firebaseConfig);
+  const auth = getAuth(fbApp);
+  const db = getFirestore(fbApp);
+
+  window.fbSignIn = async (email, password) => {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    return cred.user;
+  };
+  window.fbSignOut = () => signOut(auth);
+
+  window.fbSaveCells = async (items) => {
+    for (let i = 0; i < items.length; i += 400) {
+      const batch = writeBatch(db);
+      items.slice(i, i + 400).forEach(item => {
+        batch.set(doc(db, 'cells', item.location_code), item);
+      });
+      await batch.commit();
+    }
+  };
+
+  window.fbDeleteCells = async (codes) => {
+    for (let i = 0; i < codes.length; i += 400) {
+      const batch = writeBatch(db);
+      codes.slice(i, i + 400).forEach(code => {
+        batch.delete(doc(db, 'cells', code));
+      });
+      await batch.commit();
+    }
+  };
+
+  window.fbAddLogs = async (rows) => {
+    const base = Date.now();
+    for (let i = 0; i < rows.length; i += 400) {
+      const batch = writeBatch(db);
+      rows.slice(i, i + 400).forEach((row, idx) => {
+        const id = `${base + i + idx}_${Math.random().toString(36).slice(2, 7)}`;
+        batch.set(doc(db, 'logs', id), {...row, _ts: base + i + idx});
+      });
+      await batch.commit();
+    }
+  };
+
+  window.fbSaveMember = async (email, name) => {
+    const key = email.trim().toLowerCase();
+    await setDoc(doc(db, 'members', key), { email: key, name: name.trim(), updatedAt: Date.now() });
+  };
+
+  window.fbDeleteMember = async (email) => {
+    const key = email.trim().toLowerCase();
+    await deleteDoc(doc(db, 'members', key));
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    drawUser();
+  });
+
+  // Real-time listener for all cells in the tank
+  onSnapshot(collection(db, 'cells'), (snap) => {
+    const next = {};
+    snap.forEach(d => {
+      const data = d.data();
+      if (data && data.location_code) next[data.location_code] = data;
+    });
+    byCode = next;
+    loadError = '';
+    isLoading = false;
+    loadSamples();
+  }, (err) => {
+    console.error(err);
+    loadError = 'Cannot connect to Firebase database (' + err.message + ')';
+    route();
+  });
+
+  // Real-time listener for tracking log
+  onSnapshot(query(collection(db, 'logs'), orderBy('_ts', 'asc')), (snap) => {
+    const nextLogs = [];
+    snap.forEach(d => nextLogs.push(d.data()));
+    logList = nextLogs;
+    if ($id('dlg').open && $id('logBody')) drawLogBody();
+    if (!location.hash || location.hash === '#/' || location.hash === '#') showHome();
+  }, (err) => {
+    console.error('Log sync error:', err);
+  });
+
+  // Real-time listener for member display names
+  onSnapshot(collection(db, 'members'), (snap) => {
+    const nextMembers = {};
+    snap.forEach(d => {
+      const data = d.data();
+      if (data && data.email && data.name) {
+        nextMembers[data.email.trim().toLowerCase()] = data.name.trim();
+      }
+    });
+    memberNames = nextMembers;
+    drawUser();
+    if ($id('dlg').open && $id('memberList')) drawMemberList();
+  }, (err) => {
+    console.error('Members sync error:', err);
+  });
+</script>
+</body>
+</html>
+```[cite: 22]
+
+Bạn upload file này lên GitHub Pages rồi mở **Take-out cart** kiểm tra thử xem màu sắc đã lên đúng ý chưa nhé!
