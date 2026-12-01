@@ -194,7 +194,6 @@ body.taking .pos .loc{display:none}
 body.taking .pos:not(.full){opacity:.45}
 .cartitem{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid var(--line)}
 .cartitem button{border-radius:999px;padding:4px 14px;background:#ffd0cc;font-weight:800;flex:none}
-.cart-loc{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:var(--c);border:2px solid var(--d);color:var(--ink);font-weight:800;font-size:.82rem;line-height:1.3}
 
 .crumbs{position:relative;z-index:6}
 .dd{position:relative;display:inline-block}
@@ -1510,8 +1509,8 @@ function openCart() {
   const opts = '<option value="">-- Select remaining N₂ level --</option>' +
     N2_LEVELS.map(lv => `<option value="${esc(lv)}"${lv === selectedN2Level ? ' selected' : ''}>${esc(lv)}</option>`).join('');
   const dlg = showDlg(`<h2>Take-out cart</h2>` +
-    (codes.length ? `<div class="pk-sum" style="max-height:260px;padding:4px 10px">${codes.map(c => { const s = byCode[c], rk = c.split('-')[0];
-      return `<div class="cartitem ${rk}"><div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · ${fmtDate(s.storage_date)} · Supervisor: ${esc(s.supervisor) || '–'}<br><span class="cart-loc">${placeText(c)} (${c})</span></div><button data-rm="${c}">Remove</button></div>`; }).join('')}</div>`
+    (codes.length ? `<div class="pk-sum" style="max-height:260px;padding:4px 10px">${codes.map(c => { const s = byCode[c];
+      return `<div class="cartitem"><div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · ${fmtDate(s.storage_date)} · Supervisor: ${esc(s.supervisor) || '–'}<br><small>${placeText(c)} (${c})</small></div><button data-rm="${c}">Remove</button></div>`; }).join('')}</div>`
       : '<p class="note">The cart is empty. Close this window and click cells to add them.</p>') +
     `<p>Time taken: <b id="c_now"></b> <small class="note">(real time, recorded automatically)</small></p>
     <p>Taken by: ${user ? `<b>${esc(user)}</b>` : '<b style="color:#c0392b">not logged in</b> <button class="linkbtn" id="cSign">Login</button>'}</p>
@@ -1541,7 +1540,7 @@ function openCart() {
 function confirmTake(codes, n2Level) {
   showDlg(`<h2>Confirm take out?</h2>
     <p>You are about to take out <b>${codes.length}</b> cell${codes.length > 1 ? 's' : ''}:</p>
-    <div class="pk-sum" style="max-height:200px">${codes.map(c => { const s = byCode[c], rk = c.split('-')[0]; return `<div class="${rk}" style="margin:3px 0"><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · <span class="cart-loc" style="margin-top:0;padding:1px 8px;font-size:.78rem">${placeText(c)} (${c})</span></div>`; }).join('')}</div>
+    <div class="pk-sum" style="max-height:200px">${codes.map(c => { const s = byCode[c]; return `<div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · <small>${placeText(c)} (${c})</small></div>`; }).join('')}</div>
     <p>Time: <b id="c_now2"></b><br>Taken by: <b>${esc(getUser())}</b><br>Remaining N₂ level: <b>${esc(n2Level)}</b></p>
     ${renderN2Notice(n2Level)}
     <p class="note">These positions become available again and the action is saved in the tracking log.</p>
@@ -1726,6 +1725,3 @@ drawUser();
 </script>
 </body>
 </html>
-```[cite: 22]
-
-Bạn upload file này lên GitHub Pages rồi mở **Take-out cart** kiểm tra thử xem màu sắc đã lên đúng ý chưa nhé!
