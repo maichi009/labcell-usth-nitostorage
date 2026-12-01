@@ -19,12 +19,8 @@
 .W{--c:#f3f5f9;--d:#a3adbf}  .G{--c:#c9f2da;--d:#42c084}  .BR{--c:#ead7c3;--d:#a97a52}
 
 *{box-sizing:border-box}
-html{font-size:16px}
-@media (min-width:1025px){html{font-size:12.5px}}
-body{margin:0;min-height:100vh;color:var(--ink);font:1rem/1.45 var(--font);
+body{margin:0;min-height:100vh;color:var(--ink);font:18px/1.45 var(--font);
   background:var(--cream)}
-.lbl-mob{display:none}
-.tb-ico{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-0.16em}
 h1,h2,h3{margin:0;line-height:1.15}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 button:focus-visible{outline:4px solid #7aa7ff;outline-offset:3px}
@@ -296,11 +292,9 @@ textarea::placeholder{color:#b9b4c4}
   .top p{font-size:1rem}
   .loginbox{top:10px;right:12px}
   .loginbtn{padding:6px 16px}
-  .lbl-full{display:none}
-  .lbl-mob{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-  .toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:10px}
-  .toolbar .addstock{width:auto;padding:7px 11px;font-size:.86rem;line-height:1.2}
-  .toolbar .searchbox{flex:1 1 100%;max-width:none;margin-top:2px}
+  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .toolbar .addstock{width:100%;padding:11px 6px;font-size:.95rem}
+  .toolbar .searchbox{grid-column:1/-1;max-width:none;flex:none}
   .searchbox input{padding:11px 18px;font-size:16px}
   .crumbs{margin:12px 0 14px;gap:4px}
   .crumbs button,.crumbs .here{padding:9px 14px}
@@ -356,19 +350,65 @@ textarea::placeholder{color:#b9b4c4}
   .toolbar .addstock{font-size:.88rem}
 }
 
-/* ===== 11. TABLETS: compact toolbar padding so all action buttons stay on one neat row ===== */
-@media (min-width:701px) and (max-width:1024px){
-  .toolbar{gap:6px;align-items:center}
-  .toolbar .addstock{padding:8px 13px;font-size:.88rem;white-space:nowrap}
-  .toolbar .searchbox{flex:1 1 100%;max-width:560px;margin-top:2px}
+/* ===== 8. PHONES: text shrinks to fit inside each small card (no "…") ===== */
+.pos .ic{font-style:normal}
+.pos .ds{display:none}
+@media (max-width:700px){
+  .pos .ic{display:none}
+  .pos .df{display:none}
+  .pos .ds{display:inline}
+  .pos.full .dt{white-space:nowrap;opacity:.85}
+  .pos{aspect-ratio:5/7}
+  .pk-grid.ov div{aspect-ratio:5/7}
+  .pos.full{font-size:calc(var(--fs,1) * clamp(.5rem,2.5vw,.66rem))}
+  .pos.full .nm{font-size:calc(var(--fs,1) * clamp(.62rem,3vw,.8rem));display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+  .pos.full .pp{font-size:calc(var(--fs,1) * clamp(.52rem,2.5vw,.7rem))}
+  .pos .by{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.1}
+  .pk-grid.ov .pi.nm{font-size:calc(var(--fs,1) * clamp(.62rem,3vw,.8rem));display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+  .pk-grid.ov .pi.by{font-size:calc(var(--fs,1) * clamp(.5rem,2.4vw,.64rem));white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.1}
+  .pk-grid button.taken .pi.nm{font-size:calc(var(--fs,1) * .68rem);display:block;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+  .pos.full > *,.pk-grid.ov div.taken > *,.pk-grid button.taken > *{flex-shrink:0}
+  .pos.full .nm,.pk-grid.ov .pi.nm,.pk-grid button.taken .pi.nm{overflow:visible}
 }
-/* ===== 12. LN2 LEVEL CHECK & HOME STATUS BADGE ===== */
-.n2-badge{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.88rem;background:#eef6ff;border:2px solid #c5defa;color:#2c5d8f}
-.n2-badge.warn-med{background:#fff3d6;border-color:#f5c869;color:#8a5600}
-.n2-badge.warn-high{background:#ffe0dd;border-color:#ff948a;color:#a81c14;animation:pulse 1.5s infinite}
-.n2-alert{margin-top:8px;padding:8px 12px;border-radius:14px;font-weight:700;font-size:.88rem;line-height:1.35}
-.n2-alert.warn-med{background:#fff3d6;border:2px solid #f5c869;color:#8a5600}
-.n2-alert.warn-high{background:#ffe0dd;border:2px solid #ff948a;color:#a81c14}
+
+/* ===== 9. PHONES, Home page: cells hug their text, the 5 floors sit on one row ===== */
+@media (max-width:700px){
+  .pk-grid.ov div{aspect-ratio:auto;min-height:54px}
+  .pk-grid.ov div.taken{padding:16px 3px 5px}
+  .pk-grid.ov div:not(.taken){font-size:.8rem}
+  .pk-floors.ov-row{flex-wrap:nowrap;gap:5px}
+  .pk-floors.ov-row button{flex:1 1 0;min-width:0;padding:7px 2px;font-size:.78rem}
+  .pk-floors.ov-row small{font-size:.68rem}
+}
+
+/* ===== 10. PHONES: spacing under the number, small overview number, compact rank buttons ===== */
+@media (max-width:700px){
+  .pos.full{padding:21px 3px 4px;gap:3px}
+  .pos.full .nm{margin-bottom:2px}
+  .pk-grid.ov .pn{font-size:.55rem;top:3px;left:5px}
+  .pk-ranks.ov-row button{font-size:.78rem;padding:7px 4px}
+  .pk-ranks.ov-row small{font-size:.68rem}
+}
+
+/* ===== 11. TOOLBAR COMPACT ON MOBILE/TABLET + N2 LEVEL NOTICE & BADGE ===== */
+.tb-ico{display:none}
+@media (max-width:1024px) and (min-width:701px){
+  .toolbar{gap:6px}
+  .toolbar .addstock{padding:9px 14px;font-size:.9rem}
+}
+@media (max-width:700px){
+  .toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+  .toolbar .addstock{width:auto;flex:0 1 auto;padding:7px 11px;font-size:.82rem;line-height:1.2;white-space:nowrap}
+  .toolbar .tb-full{display:none}
+  .toolbar .tb-ico{display:inline}
+  .toolbar .searchbox{flex:1 1 100%;max-width:none;order:99;margin-top:2px}
+}
+.n2-notice{margin-top:8px;padding:10px 14px;border-radius:14px;font-size:.92rem;font-weight:700;line-height:1.35}
+.n2-notice.warn-yellow{background:#fff8db;border:2px solid #f0be2f;color:#6e5000}
+.n2-notice.warn-red{background:#ffe3df;border:2px solid #ff6f66;color:#991b1b}
+.n2-badge{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 14px;border-radius:999px;font-size:.86rem;font-weight:800;background:#fff;box-shadow:var(--shadow)}
+.n2-badge.lvl-yellow{background:#fff8db;border:2px solid #f0be2f;color:#6e5000}
+.n2-badge.lvl-red{background:#ffe3df;border:2px solid #ff6f66;color:#991b1b}
 </style>
 </head>
 <body>
@@ -378,13 +418,13 @@ textarea::placeholder{color:#b9b4c4}
     <h1>Labcell_USTH: N2 cell storage</h1>
     <p>Liquid Nitrogen Storage Map</p>
     <div class="toolbar">
-      <button class="addstock t-coral" onclick="openStock()" aria-label="Add Stock"><span class="lbl-full">+ Add Stock</span><span class="lbl-mob">+ <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="3.5" rx="1.5"/><rect x="7" y="5.5" width="10" height="16" rx="4.5"/><path d="M7.5 13h9"/></svg></span></button>
-      <button class="addstock t-sky" onclick="startTake()" aria-label="Take out"><span class="lbl-full">− Take out</span><span class="lbl-mob">− <svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="3.5" rx="1.5"/><rect x="7" y="5.5" width="10" height="16" rx="4.5"/><path d="M7.5 13h9"/></svg></span></button>
-      <button class="addstock t-lav" onclick="openLog()" aria-label="Tracking log"><span class="lbl-full">Tracking log</span><span class="lbl-mob"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg> Log</span></button>
-      <button class="addstock t-mint" onclick="openStats()" aria-label="Statistics"><span class="lbl-full">Statistics</span><span class="lbl-mob"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-8"/></svg> Stats</span></button>
-      <button class="addstock t-butter" id="btnImport" onclick="openImport()" hidden aria-label="Import data"><span class="lbl-full">Import data</span><span class="lbl-mob"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg> Import</span></button>
-      <button class="addstock t-sand" onclick="exportData()" aria-label="Export data"><span class="lbl-full">Export data</span><span class="lbl-mob"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg> Export</span></button>
-      <button class="addstock t-rose" id="btnMembers" onclick="openMembers()" hidden aria-label="Manage members"><span class="lbl-full">Manage members</span><span class="lbl-mob"><svg class="tb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.3.3 4.5 1.8 4.5 5"/></svg></span></button>
+      <button class="addstock t-coral" onclick="openStock()" title="Add Stock"><span class="tb-full">+ Add Stock</span><span class="tb-ico">+ 🧪</span></button>
+      <button class="addstock t-sky" onclick="startTake()" title="Take out"><span class="tb-full">− Take out</span><span class="tb-ico">− 🧪</span></button>
+      <button class="addstock t-lav" onclick="openLog()" title="Tracking log"><span class="tb-full">Tracking log</span><span class="tb-ico">Log</span></button>
+      <button class="addstock t-mint" onclick="openStats()" title="Statistics"><span class="tb-full">Statistics</span><span class="tb-ico">Stats</span></button>
+      <button class="addstock t-butter" id="btnImport" onclick="openImport()" title="Import data" hidden><span class="tb-full">Import data</span><span class="tb-ico">Import</span></button>
+      <button class="addstock t-sand" onclick="exportData()" title="Export data"><span class="tb-full">Export data</span><span class="tb-ico">Export</span></button>
+      <button class="addstock t-rose" id="btnMembers" onclick="openMembers()" title="Manage members" hidden><span class="tb-full">Manage members</span><span class="tb-ico">👥</span></button>
       <input type="file" id="importFile" accept=".xlsx,.csv,.json,application/json" hidden>
       <div class="searchbox">
         <input id="q" type="search" placeholder="Search: name, passage, stored by, date, notes…" autocomplete="off" aria-label="Search cells">
@@ -478,30 +518,26 @@ function drawCrumbs(rank, floor) {
 }
 
 /* ---------- Pages ---------- */
-// Home: tank drawing (click a slice = open that rank) + overview of one floor (view only)
-let homeR = 'Y', homeF = 1;
-function latestN2Status() {
-  for (let i = logList.length - 1; i >= 0; i--) {
-    if (logList[i].n2_level) return logList[i];
+function latestN2Badge() {
+  const logs = getLog();
+  for (let i = logs.length - 1; i >= 0; i--) {
+    if (logs[i].n2_level) {
+      const lv = logs[i].n2_level;
+      const cls = lv === 'Below 10L' ? ' lvl-red' : (lv === '10L left' ? ' lvl-yellow' : '');
+      const icon = lv === 'Below 10L' ? '🚨' : (lv === '10L left' ? '⚠️' : '❄️');
+      return `<div class="n2-badge${cls}" title="Checked at ${esc(fmtDT(logs[i].time))} by ${esc(logs[i].by || '–')}">${icon} Latest N₂ level: ${esc(lv)} <small style="font-weight:600;opacity:.8">(${esc(fmtDT(logs[i].time))})</small></div>`;
+    }
   }
-  return null;
-}
-function n2Severity(lvl) {
-  if (!lvl) return '';
-  if (lvl.includes('dưới 10L') || lvl.includes('rất báo động')) return 'warn-high';
-  if (lvl.includes('10L')) return 'warn-med';
   return '';
 }
+
+// Home: tank drawing (click a slice = open that rank) + overview of one floor (view only)
+let homeR = 'Y', homeF = 1;
 function showHome() {
   drawCrumbs();
   document.title = 'Labcell_USTH: N2 cell storage';
-  const latest = latestN2Status();
-  const sev = latest ? n2Severity(latest.n2_level) : '';
-  const n2Html = latest
-    ? `<div class="n2-badge ${sev}" title="Checked by ${esc(latest.by || '–')} at ${fmtDT(latest.time)}">🧪 ${esc(latest.n2_level)} <small style="font-weight:600;opacity:.8">(${fmtDT(latest.time)})</small></div>`
-    : '';
   app.innerHTML = `<div class="view home">
-    <div class="tank">${tankSvg()}${n2Html}</div>
+    <div class="tank">${tankSvg()}${latestN2Badge()}</div>
     <div class="overview" id="overview"></div></div>`;
   // Clicking a tank slice opens that rank page (same as before)
   app.querySelectorAll('.wedge').forEach(w => {
@@ -530,6 +566,7 @@ function drawOverview() {
     <div class="ov-block ${homeR}"><div class="ov-label">Floor</div>
       <div class="pk-floors ov-row">${[5,4,3,2,1].map(f => `<button class="${f === homeF ? 'on' : ''}" data-f="${f}">Floor ${f}<small>${countFloor(f)}/${POSITIONS}</small></button>`).join('')}</div></div>
     <div class="ov-block ${homeR}"><div class="pk-grid ov">${grid}</div></div>`;
+  fitCards(box);
   // Click anywhere on the grid -> open the full page of this floor
   const g = box.querySelector('.pk-grid');
   g.setAttribute('role', 'link'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', 'Open this floor');
@@ -584,6 +621,7 @@ function showFloor(rank, floor) {
     openCell(b.dataset.code);   // open the Add / Edit form
   });
   // Coming from Search: scroll the page to the highlighted position
+  fitCards(app);
   const hl = app.querySelector('.pos.hl');
   if (hl) hl.scrollIntoView({block:'center'});
   highlight = null;
@@ -744,6 +782,7 @@ function drawPicker() {
     <div class="pk-sum"><b>${stockSel.size}</b> selected${stockSel.size ? ': ' + [...stockSel].sort().join(', ') : ''}</div>
     <div class="pk-tools"><input id="pkN" type="number" min="1" max="750" value="${stockN}" aria-label="How many"><button type="button" id="pkAuto">Pick first free</button><button type="button" id="pkClear">Clear</button><small class="note">Adds to what you already picked</small></div>`;
   const pick = $id('stockPick');
+  fitCards(pick);
   pick.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { stockR = b.dataset.r; drawPicker(); });
   pick.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { stockF = +b.dataset.f; drawPicker(); });
   pick.querySelectorAll('.pk-grid button:not(.taken)').forEach(b => b.onclick = () => {
@@ -1226,7 +1265,7 @@ const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.g
 const fmtDT = t => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(t || ''); return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}` : (t || '–'); };
 const logEntry = (action, code, s, by, n2_level = '') => ({time:nowLocal(), action, location_code:code, name:s.name, passage:s.passage || '', stored_by:s.stored_by || '', supervisor:s.supervisor || '', by, n2_level, note:s.notes || ''});
 
-const LOG_COLS = ['Time', 'Action', 'Cell', 'Passage', 'Stored by', 'Supervisor', 'Location', 'By', 'LN2 level', 'Note'];
+const LOG_COLS = ['Time', 'Action', 'Cell', 'Passage', 'Stored by', 'Supervisor', 'Location', 'By', 'N₂ level', 'Note'];
 const logRowOf = r => [fmtDT(r.time), r.action, r.name, fmtPassage(r.passage), r.stored_by || '', r.supervisor || '', r.location_code, r.by || '', r.n2_level || '', r.note ?? (byCode[r.location_code]?.name === r.name ? byCode[r.location_code].notes : '') ?? ''];
 const logVal = (r, i) => (i === 0 ? r[0].slice(0, 10) : String(r[i])) || '(blank)';   // Time is filtered by date
 let logShown = [], logFilter = {}, logSort = {col:null, dir:1};
@@ -1437,62 +1476,59 @@ function updateTakeUI() {
   cb.innerHTML = `Take-out cart <b>${takeSel.size}</b>`;
 }
 
-const N2_LEVELS = [
-  'Nito đầy (40L)',
-  'Nito còn trên 20L',
-  'Nito còn 20L',
-  'Nito còn dưới 20L',
-  'Nito còn 10L (báo động bình thường)',
-  'Nito còn dưới 10L (rất báo động)'
-];
-let selectedN2 = '';
+const N2_LEVELS = ['Full (40L)', 'Above 20L', '20L left', 'Below 20L', '10L left', 'Below 10L'];
+let selectedN2Level = '';
 
-// Cart: every selected cell with full info, real time, who takes it, and LN2 level check
+function renderN2Notice(val) {
+  if (val === '10L left') {
+    return `<div class="n2-notice warn-yellow">⚠️ Notice: 10L left. Please plan to refill liquid nitrogen soon.</div>`;
+  }
+  if (val === 'Below 10L') {
+    return `<div class="n2-notice warn-red">🚨 Critical alert: Below 10L! Please notify the person in charge to refill immediately.</div>`;
+  }
+  return '';
+}
+
+// Cart: every selected cell with full info, real time, who takes it, and remaining N2 level
 function openCart() {
   const codes = [...takeSel].filter(c => byCode[c]).sort(), user = getUser();
-  const n2Opts = '<option value="">-- Chọn mức Nitơ còn lại trong bình --</option>' +
-    N2_LEVELS.map(v => `<option value="${esc(v)}"${v === selectedN2 ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  const opts = '<option value="">-- Select remaining N₂ level --</option>' +
+    N2_LEVELS.map(lv => `<option value="${esc(lv)}"${lv === selectedN2Level ? ' selected' : ''}>${esc(lv)}</option>`).join('');
   const dlg = showDlg(`<h2>Take-out cart</h2>` +
-    (codes.length ? `<div class="pk-sum" style="max-height:240px;padding:4px 10px">${codes.map(c => { const s = byCode[c];
+    (codes.length ? `<div class="pk-sum" style="max-height:260px;padding:4px 10px">${codes.map(c => { const s = byCode[c];
       return `<div class="cartitem"><div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · ${fmtDate(s.storage_date)} · Supervisor: ${esc(s.supervisor) || '–'}<br><small>${placeText(c)} (${c})</small></div><button data-rm="${c}">Remove</button></div>`; }).join('')}</div>`
       : '<p class="note">The cart is empty. Close this window and click cells to add them.</p>') +
     `<p>Time taken: <b id="c_now"></b> <small class="note">(real time, recorded automatically)</small></p>
-    <p style="margin-bottom:6px">Taken by: ${user ? `<b>${esc(user)}</b>` : '<b style="color:#c0392b">not logged in</b> <button class="linkbtn" id="cSign">Login</button>'}</p>
-    <label for="c_n2" style="margin-top:8px">Lượng Nitơ lỏng còn lại trong bình *</label>
-    <select id="c_n2">${n2Opts}</select>
-    <div id="c_n2_alert"></div>
+    <p>Taken by: ${user ? `<b>${esc(user)}</b>` : '<b style="color:#c0392b">not logged in</b> <button class="linkbtn" id="cSign">Login</button>'}</p>
+    <label for="c_n2">Remaining N₂ level *</label>
+    <select id="c_n2">${opts}</select>
+    <div id="c_n2_notice">${renderN2Notice(selectedN2Level)}</div>
     <p class="err" id="dlgErr"></p>
     <div class="actions"><button class="del" id="bCartTake" ${codes.length ? '' : 'disabled'}>Take out…</button><button id="bCartClear">Clear cart</button><button id="bCartClose">Keep selecting</button></div>`);
   dlg.style.width = 'min(640px,94vw)';
   liveClock('c_now');
-  const renderN2Alert = () => {
-    const val = $id('c_n2').value;
-    selectedN2 = val;
-    const sev = n2Severity(val);
-    const box = $id('c_n2_alert');
-    if (sev === 'warn-high') box.innerHTML = '<div class="n2-alert warn-high">🚨 Cảnh báo mức rất thấp (dưới 10L): Cần báo ngay cho người phụ trách để châm Nitơ gấp!</div>';
-    else if (sev === 'warn-med') box.innerHTML = '<div class="n2-alert warn-med">⚠️ Lưu ý: Lượng Nitơ còn 10L, cần lên kế hoạch châm thêm Nitơ.</div>';
-    else box.innerHTML = '';
+  $id('c_n2').onchange = e => {
+    selectedN2Level = e.target.value;
+    $id('c_n2_notice').innerHTML = renderN2Notice(selectedN2Level);
+    if (selectedN2Level) $id('dlgErr').textContent = '';
   };
-  $id('c_n2').onchange = renderN2Alert;
-  renderN2Alert();
   dlg.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { takeSel.delete(b.dataset.rm); updateTakeUI(); route(); openCart(); });
   $id('bCartClear').onclick = () => { takeSel.clear(); updateTakeUI(); route(); openCart(); };
   $id('bCartClose').onclick = () => dlg.close();
   if (!user) $id('cSign').onclick = () => openLogin(openCart);
   $id('bCartTake').onclick = () => {
     if (!getUser()) { $id('dlgErr').textContent = 'Please login first: "Taken by" is required.'; return; }
-    if (!selectedN2) { $id('dlgErr').textContent = 'Vui lòng chọn lượng Nitơ còn lại trong bình trước khi lấy cell.'; $id('c_n2').focus(); return; }
-    confirmTake(codes, selectedN2);
+    if (!selectedN2Level) { $id('dlgErr').textContent = 'Please select the remaining N₂ level before taking out cells.'; $id('c_n2').focus(); return; }
+    confirmTake(codes, selectedN2Level);
   };
 }
 
 function confirmTake(codes, n2Level) {
-  const sev = n2Severity(n2Level);
   showDlg(`<h2>Confirm take out?</h2>
     <p>You are about to take out <b>${codes.length}</b> cell${codes.length > 1 ? 's' : ''}:</p>
     <div class="pk-sum" style="max-height:200px">${codes.map(c => { const s = byCode[c]; return `<div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · <small>${placeText(c)} (${c})</small></div>`; }).join('')}</div>
-    <p>Time: <b id="c_now2"></b><br>Taken by: <b>${esc(getUser())}</b><br>Mức Nitơ kiểm tra: <b class="${sev === 'warn-high' ? 'a-take' : ''}" style="${sev === 'warn-high' ? 'color:#c0392b' : sev === 'warn-med' ? 'color:#b36b00' : ''}">${esc(n2Level)}</b></p>
+    <p>Time: <b id="c_now2"></b><br>Taken by: <b>${esc(getUser())}</b><br>Remaining N₂ level: <b>${esc(n2Level)}</b></p>
+    ${renderN2Notice(n2Level)}
     <p class="note">These positions become available again and the action is saved in the tracking log.</p>
     <div class="actions"><button class="del" id="bYesTake">Yes, take out</button><button id="bBackTake">Back</button></div>`);
   liveClock('c_now2');
@@ -1503,9 +1539,8 @@ function confirmTake(codes, n2Level) {
       const rows = codes.map(c => logEntry('TAKE', c, byCode[c], by, n2Level));   // time = the moment you confirm
       await window.fbDeleteCells(codes);
       await addLog(rows);
-      selectedN2 = '';
       $id('dlg').close(); toast(`${rows.length} cell${rows.length > 1 ? 's' : ''} taken out.`);
-      takeMode = false; takeSel = new Set(); updateTakeUI();
+      takeMode = false; takeSel = new Set(); selectedN2Level = ''; updateTakeUI();
     } catch (err) {
       toast('Error: ' + (err.message || 'Could not complete take out.'));
       btn.disabled = false; btn.textContent = 'Yes, take out';
@@ -1525,6 +1560,22 @@ crumbs.addEventListener('click', e => {
   if (!was) dd.classList.add('open');
 }, true);
 document.addEventListener('click', e => { if (!e.target.closest('.dd')) crumbs.querySelectorAll('.dd.open').forEach(x => x.classList.remove('open')); });
+
+// Phones: shrink the text inside each small card until everything fits (so nothing ends with "…")
+function fitCards(root) {
+  const cards = (root || document).querySelectorAll('.pos.full, .pk-grid.ov div.taken, .pk-grid button.taken');
+  const phone = matchMedia('(max-width: 700px)').matches;
+  cards.forEach(card => {
+    card.style.removeProperty('--fs');
+    if (!phone) return;
+    let fs = 1;
+    const over = () => card.scrollHeight > card.clientHeight + 1 || [...card.children].some(e => e.scrollWidth > card.clientWidth + 1 || e.scrollHeight > card.clientHeight + 1);
+    while (over() && fs > 0.45) { fs = Math.round((fs - 0.05) * 100) / 100; card.style.setProperty('--fs', fs); }
+  });
+}
+let fitTimer = null;
+addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitCards(), 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitCards());
 
 /* ---------- Navigation without page reload (uses the URL #hash) ---------- */
 function goto(rank, floor) { location.hash = rank ? `#/${rank}${floor ? '/' + floor : ''}` : '#/'; }
@@ -1637,8 +1688,7 @@ drawUser();
     snap.forEach(d => nextLogs.push(d.data()));
     logList = nextLogs;
     if ($id('dlg').open && $id('logBody')) drawLogBody();
-    const rc = location.hash.replace(/^#\/?/, '').split('/')[0];
-    if (!findRank(rc)) showHome();
+    if (!location.hash || location.hash === '#/' || location.hash === '#') showHome();
   }, (err) => {
     console.error('Log sync error:', err);
   });
