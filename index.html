@@ -392,6 +392,7 @@ textarea::placeholder{color:#b9b4c4}
 
 /* ===== 11. TOOLBAR COMPACT ON MOBILE/TABLET + N2 LEVEL NOTICE & BADGE ===== */
 .tb-ico{display:none}
+.tb-ico svg{width:13px;height:13px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:1024px) and (min-width:701px){
   .toolbar{gap:6px}
   .toolbar .addstock{padding:9px 14px;font-size:.9rem}
@@ -400,7 +401,7 @@ textarea::placeholder{color:#b9b4c4}
   .toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
   .toolbar .addstock{width:auto;flex:0 1 auto;padding:7px 11px;font-size:.82rem;line-height:1.2;white-space:nowrap}
   .toolbar .tb-full{display:none}
-  .toolbar .tb-ico{display:inline}
+  .toolbar .tb-ico{display:inline-flex;align-items:center;gap:3px}
   .toolbar .searchbox{flex:1 1 100%;max-width:none;order:99;margin-top:2px}
 }
 .n2-notice{margin-top:8px;padding:10px 14px;border-radius:14px;font-size:.92rem;font-weight:700;line-height:1.35}
@@ -418,12 +419,12 @@ textarea::placeholder{color:#b9b4c4}
     <h1>Labcell_USTH: N2 cell storage</h1>
     <p>Liquid Nitrogen Storage Map</p>
     <div class="toolbar">
-      <button class="addstock t-coral" onclick="openStock()" title="Add Stock"><span class="tb-full">+ Add Stock</span><span class="tb-ico">+ 🧪</span></button>
-      <button class="addstock t-sky" onclick="startTake()" title="Take out"><span class="tb-full">− Take out</span><span class="tb-ico">− 🧪</span></button>
-      <button class="addstock t-lav" onclick="openLog()" title="Tracking log"><span class="tb-full">Tracking log</span><span class="tb-ico">Log</span></button>
-      <button class="addstock t-mint" onclick="openStats()" title="Statistics"><span class="tb-full">Statistics</span><span class="tb-ico">Stats</span></button>
-      <button class="addstock t-butter" id="btnImport" onclick="openImport()" title="Import data" hidden><span class="tb-full">Import data</span><span class="tb-ico">Import</span></button>
-      <button class="addstock t-sand" onclick="exportData()" title="Export data"><span class="tb-full">Export data</span><span class="tb-ico">Export</span></button>
+      <button class="addstock t-coral" onclick="openStock()" title="Add Stock"><span class="tb-full">+ Add Stock</span><span class="tb-ico">+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 6h6v12a4 4 0 0 1-4 4h0a4 4 0 0 1-4-4V6z"/><line x1="7" y1="13" x2="17" y2="13"/></svg></span></button>
+      <button class="addstock t-sky" onclick="startTake()" title="Take out"><span class="tb-full">− Take out</span><span class="tb-ico">− <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 6h6v12a4 4 0 0 1-4 4h0a4 4 0 0 1-4-4V6z"/><line x1="7" y1="13" x2="17" y2="13"/></svg></span></button>
+      <button class="addstock t-lav" onclick="openLog()" title="Tracking log"><span class="tb-full">Tracking log</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> Log</span></button>
+      <button class="addstock t-mint" onclick="openStats()" title="Statistics"><span class="tb-full">Statistics</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Stats</span></button>
+      <button class="addstock t-butter" id="btnImport" onclick="openImport()" title="Import data" hidden><span class="tb-full">Import data</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Import</span></button>
+      <button class="addstock t-sand" onclick="exportData()" title="Export data"><span class="tb-full">Export data</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Export</span></button>
       <button class="addstock t-rose" id="btnMembers" onclick="openMembers()" title="Manage members" hidden><span class="tb-full">Manage members</span><span class="tb-ico">👥</span></button>
       <input type="file" id="importFile" accept=".xlsx,.csv,.json,application/json" hidden>
       <div class="searchbox">
@@ -741,12 +742,14 @@ function confirmRemove(code) {
 /* =========================================================
    ADD STOCK: same info for many identical tubes, pick many free positions
    ========================================================= */
-let stockSel = new Set(), stockR = 'Y', stockF = 1, stockN = 5;
+let stockSel = new Set(), stockR = 'Y', stockF = 1, stockN = 5, stockN2Level = '';
 
 function openStock() {
   if (!getUser()) { openLogin(openStock); return; }   // adding is recorded with your name
   const cur = findRank(location.hash.replace(/^#\/?/, '').split('/')[0]);   // start on the rank you are viewing
   stockSel = new Set(); stockR = cur ? cur.code : 'Y'; stockF = 1;
+  const n2Opts = '<option value="">-- Select remaining N₂ level --</option>' +
+    N2_LEVELS.map(lv => `<option value="${esc(lv)}"${lv === stockN2Level ? ' selected' : ''}>${esc(lv)}</option>`).join('');
   const dlg = showDlg(`<h2>Add stock</h2>
     <p style="color:var(--muted);margin:4px 0 0">Same info for every tube, then choose where they go.</p>
     <label for="s_name">Cell name *</label><input id="s_name" autocomplete="off">
@@ -754,12 +757,20 @@ function openStock() {
     <label for="s_by">Stored by</label><input id="s_by" data-title autocapitalize="words" autocomplete="off">
     <label for="s_date">Storage date *</label><input id="s_date" type="date" value="${new Date().toISOString().slice(0,10)}">
     <label for="s_gv">Supervisor *</label><select id="s_gv">${supOptions('')}</select>
+    <label for="s_n2">Remaining N₂ level *</label>
+    <select id="s_n2">${n2Opts}</select>
+    <div id="s_n2_notice">${renderN2Notice(stockN2Level)}</div>
     <label for="s_notes">Notes</label><textarea id="s_notes" rows="3" placeholder="Media: DMEM + 10% FBS + 1% P/S; special notes for culturing, …"></textarea>
     <label>Positions (only available ones can be picked)</label>
     <div id="stockPick"></div>
     <p class="err" id="dlgErr"></p>
     <div class="actions"><button class="ok" id="bSaveStock">Save stock</button><button id="bCancelStock">Cancel</button></div>`);
   dlg.style.width = 'min(640px,94vw)';
+  $id('s_n2').onchange = e => {
+    stockN2Level = e.target.value;
+    $id('s_n2_notice').innerHTML = renderN2Notice(stockN2Level);
+    if (stockN2Level) $id('dlgErr').textContent = '';
+  };
   drawPicker();
   $id('bSaveStock').onclick = saveStock;
   attachSuggest($id('s_name'));
@@ -809,10 +820,12 @@ function drawPicker() {
 async function saveStock() {
   if (!getUser()) { $id('dlgErr').textContent = 'Please login first.'; return; }
   const v = id => $id(id).value.trim();
+  const n2Level = $id('s_n2').value;
   const d = {name:v('s_name'), passage:v('s_pas'), stored_by:titleCase(v('s_by')), storage_date:v('s_date'), supervisor:v('s_gv'), notes:v('s_notes')};
   if (!d.name) { $id('dlgErr').textContent = 'Cell name is required.'; return; }
   if (!d.storage_date) { $id('dlgErr').textContent = 'Storage date is required.'; return; }
   if (!d.supervisor) { $id('dlgErr').textContent = 'Please choose a supervisor.'; return; }
+  if (!n2Level) { $id('dlgErr').textContent = 'Please select the remaining N₂ level before adding stock.'; $id('s_n2').focus(); return; }
   if (!stockSel.size) { $id('dlgErr').textContent = 'Pick at least one available position.'; return; }
   const taken = [...stockSel].filter(c => byCode[c]);
   if (taken.length) { $id('dlgErr').textContent = 'Already occupied: ' + taken.join(', '); return; }
@@ -822,7 +835,8 @@ async function saveStock() {
     const t = Date.now(), codes = [...stockSel].sort();
     const items = codes.map((code, i) => ({id:t + i, location_code:code, ...d, media:''}));
     await window.fbSaveCells(items);
-    await addLog(codes.map(c => logEntry('ADD', c, d, getUser())));
+    await addLog(codes.map(c => logEntry('ADD', c, d, getUser(), n2Level)));
+    stockN2Level = '';
     $id('dlg').close(); toast(`${codes.length} cell${codes.length > 1 ? 's' : ''} added.`);
   } catch (err) {
     $id('dlgErr').textContent = 'Failed to save: ' + (err.message || 'Check connection or permissions.');
@@ -1096,7 +1110,7 @@ const ATCC = [
   ['MDA-MB-231','HTB-26'], ['MDA-MB-468','HTB-132'], ['MDCK','CCL-34'], ['MIA PaCa-2','CRL-1420'], ['NCI-H1299','CRL-5803'],
   ['NCI-H1975','CRL-5908'], ['NCI-H460','HTB-177'], ['NIH/3T3','CRL-1658'], ['PANC-1','CRL-1469'], ['PC-3','CRL-1435'],
   ['Raji','CCL-86'], ['RAW 264.7','TIB-71'], ['SH-SY5Y','CRL-2266'], ['SK-BR-3','HTB-30'], ['SW480','CCL-228'], ['SW620','CCL-227'],
-  ['T-47D','HTB-133'], ['THP-1','TIB-202'], ['U-87 MG','HTB-14'], ['U2OS','HTB-96'], ['Vero','CCL-81']
+  ['T-47D','HTB-133'], ['THP-1','TIB-202'], ['U-87 MG','HTB-14'], ['U2OS','CRL-96'], ['Vero','CCL-81']
 ];
 // Short names / typos that mean the same line (key without spaces, dashes, dots)
 const NAME_ALIAS = {h1299:'ncih1299', h460:'ncih460', h1975:'ncih1975', '293t':'hek293t', '293':'hek293', mb231:'mdamb231', mamdb231:'mdamb231', mammdb231:'mdamb231'};
