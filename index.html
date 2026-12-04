@@ -720,16 +720,28 @@ async function saveCell(code) {
 function confirmRemove(code) {
   if (!getUser()) { openLogin(() => confirmRemove(code)); return; }
   const s = byCode[code];
+  let n2Level = '';
+  const opts = '<option value="">-- Select remaining N₂ level --</option>' +
+    N2_LEVELS.map(lv => `<option value="${esc(lv)}">${esc(lv)}</option>`).join('');
   showDlg(`<h2>Remove cell?</h2>
     <p>You are about to remove <b>${esc(s.name)}</b>.</p>
     <p><b>${code}</b> will become available again.</p>
+    <label for="r_n2">Remaining N₂ level *</label>
+    <select id="r_n2">${opts}</select>
+    <div id="r_n2_notice"></div>
     <p class="err" id="dlgErr"></p>
     <div class="actions"><button class="del" id="bYes">Yes, remove</button><button id="bNo">Keep it</button></div>`);
+  $id('r_n2').onchange = e => {
+    n2Level = e.target.value;
+    $id('r_n2_notice').innerHTML = renderN2Notice(n2Level);
+    if (n2Level) $id('dlgErr').textContent = '';
+  };
   $id('bYes').onclick = async () => {
+    if (!n2Level) { $id('dlgErr').textContent = 'Please select the remaining N₂ level before removing the cell.'; $id('r_n2').focus(); return; }
     const btn = $id('bYes'); btn.disabled = true; btn.textContent = 'Removing…';
     try {
       await window.fbDeleteCells([code]);
-      await addLog([logEntry('TAKE', code, s, getUser())]);
+      await addLog([logEntry('TAKE', code, s, getUser(), n2Level)]);
       $id('dlg').close(); toast('Cell removed.');
     } catch (err) {
       $id('dlgErr').textContent = 'Failed to remove: ' + (err.message || 'Check permissions.');
