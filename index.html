@@ -1365,6 +1365,7 @@ function drawUser() {
                                 : `<button class="loginbtn" onclick="openLogin()">Login</button>`;
   if ($id('btnImport')) $id('btnImport').hidden = !admin;
   if ($id('btnMembers')) $id('btnMembers').hidden = !admin;
+  if ($id('n2Body')) drawN2();   // refresh Delete buttons when the account changes
 }
 
 function openMembers() {
@@ -1591,6 +1592,7 @@ let n2List = [];       // {id, date:'YYYY-MM-DD', liters, note, by}
 const dayNum = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : NaN; };
 const addDays = (d, n) => new Date((dayNum(d) + Math.round(n)) * 86400000).toISOString().slice(0, 10);
 const fmtL = x => String(Math.round(x * 10) / 10);
+const fmtTs = t => { if (!t) return '–'; const d = new Date(t), z = n => String(n).padStart(2, '0'); return `${z(d.getDate())}/${z(d.getMonth() + 1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`; };
 
 // Liters added at a refill ≈ liters used since the previous refill, so usage rate = liters / days between refills
 function n2Analyze() {
@@ -1616,7 +1618,7 @@ function openN2() {
     <p class="err" id="n2Err"></p>
     <div class="actions"><button class="ok" id="n2Add">Save refill</button></div>
     <div id="n2Sum"></div>
-    <div class="logwrap" style="max-height:38vh"><table class="logtbl"><thead><tr><th>Date</th><th class="num">Added (L)</th><th class="num">Days since previous</th><th class="num">Used (L/day)</th><th>By</th><th>Note</th><th></th></tr></thead><tbody id="n2Body"></tbody></table></div>`);
+    <div class="logwrap" style="max-height:38vh"><table class="logtbl"><thead><tr><th>Date</th><th class="num">Added (L)</th><th class="num">Days since previous</th><th class="num">Used (L/day)</th><th>By</th><th>Entered at</th><th>Note</th><th></th></tr></thead><tbody id="n2Body"></tbody></table></div>`);
   dlg.style.width = 'min(760px,96vw)';
   $id('n2Add').onclick = async () => {
     const date = $id('n2_date').value, liters = parseFloat($id('n2_l').value), err = $id('n2Err');
@@ -1658,10 +1660,11 @@ function drawN2() {
       <td>${fmtDate(r.date)}</td><td class="num"><b>${fmtL(r.liters)}</b></td>
       <td class="num">${r.days == null ? 'first fill' : r.days}</td>
       <td class="num">${r.rate ? fmtL(r.rate) : '–'}</td>
-      <td>${esc(r.by) || '–'}</td><td style="white-space:normal">${esc(r.note) || ''}</td>
+      <td>${esc(r.by) || '–'}</td><td>${fmtTs(r._ts)}</td><td style="white-space:normal">${esc(r.note) || ''}</td>
       <td>${admin ? `<button type="button" class="linkbtn" data-del="${esc(r.id)}">Delete</button>` : ''}</td></tr>`).join('')
-    : '<tr><td colspan="7" class="note">–</td></tr>';
+    : '<tr><td colspan="8" class="note">–</td></tr>';
   $id('n2Body').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (!isAdmin()) { toast('Only admin can delete refill records.'); drawN2(); return; }
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
     try { await window.fbDeleteRefill(b.dataset.del); toast('Refill deleted.'); }
     catch (e) { toast('Could not delete: ' + (e.message || 'permission denied')); }
@@ -1773,7 +1776,7 @@ drawUser();
     const ts = Date.now();
     await setDoc(doc(db, 'n2refills', `${ts}_${Math.random().toString(36).slice(2, 7)}`), {...row, _ts: ts});
   };
-  window.fbDeleteRefill = async (id) => { await deleteDoc(doc(db, 'n2refills', id)); };
+  window.fbDeleteRefill = async (id) => { if (!isAdmin()) throw new Error('Only admin can delete refill records.'); await deleteDoc(doc(db, 'n2refills', id)); };
 
   window.fbSaveMember = async (email, name) => {
     const key = email.trim().toLowerCase();
