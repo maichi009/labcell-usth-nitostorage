@@ -112,6 +112,13 @@ dialog input:focus-visible{outline:3px solid #7aa7ff}
 .addstock.t-butter{background:#fff0c4;border-color:#f2dc95}
 .addstock.t-sand{background:#f4e4d4;border-color:#e6cdb4}
 .addstock.t-rose{background:#f9dce8;border-color:#efc0d4}
+.addstock.t-ice{background:#d6f0f7;border-color:#b3e0ee}
+.n2form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:6px 0}
+.n2form .full{grid-column:1/-1}
+.n2sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.n2sum div{background:#e6f6fb;border-radius:14px;padding:8px 12px}
+.n2sum b{display:block;font-size:1.1rem}
+.n2sum small{color:var(--muted)}
 .addstock[class*='t-']:hover{filter:brightness(.96)}
 .addstock:hover{transform:translateY(-2px)}
 dialog{max-height:92vh}
@@ -421,6 +428,7 @@ textarea::placeholder{color:#b9b4c4}
     <div class="toolbar">
       <button class="addstock t-coral" onclick="openStock()" title="Add Stock"><span class="tb-full">+ Add Stock</span><span class="tb-ico">+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="4" rx="1.2"/><path d="M9 6v12a3 3 0 0 0 6 0V6"/><line x1="9" y1="11" x2="12" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg></span></button>
       <button class="addstock t-sky" onclick="startTake()" title="Take out"><span class="tb-full">− Take out</span><span class="tb-ico">− <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="4" rx="1.2"/><path d="M9 6v12a3 3 0 0 0 6 0V6"/><line x1="9" y1="11" x2="12" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg></span></button>
+      <button class="addstock t-ice" onclick="openN2()" title="N₂ refill log"><span class="tb-full">N₂ refill</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7c3.3 4 6 7 6 10.3a6 6 0 0 1-12 0c0-3.3 2.7-6.3 6-10.3z"/></svg> N₂</span></button>
       <button class="addstock t-lav" onclick="openLog()" title="Tracking log"><span class="tb-full">Tracking log</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> Log</span></button>
       <button class="addstock t-mint" onclick="openStats()" title="Statistics"><span class="tb-full">Statistics</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Stats</span></button>
       <button class="addstock t-butter" id="btnImport" onclick="openImport()" title="Import data" hidden><span class="tb-full">Import data</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Import</span></button>
@@ -1575,6 +1583,91 @@ function confirmTake(codes, n2Level) {
   $id('bBackTake').onclick = openCart;
 }
 
+/* ---------- N₂ refill tracker: record every liquid-nitrogen purchase and estimate usage ---------- */
+const TANK_L = 40;     // full tank volume (a refill is assumed to bring the tank back to about this level)
+const WARN_L = 10;     // warn when the estimated level reaches this
+let n2List = [];       // {id, date:'YYYY-MM-DD', liters, note, by}
+
+const dayNum = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : NaN; };
+const addDays = (d, n) => new Date((dayNum(d) + Math.round(n)) * 86400000).toISOString().slice(0, 10);
+const fmtL = x => String(Math.round(x * 10) / 10);
+
+// Liters added at a refill ≈ liters used since the previous refill, so usage rate = liters / days between refills
+function n2Analyze() {
+  const list = n2List.filter(r => r.date && r.liters > 0).sort((a, b) => a.date.localeCompare(b.date) || (a._ts || 0) - (b._ts || 0));
+  const rows = list.map((r, i) => {
+    if (!i) return {...r, days:null, rate:null};
+    const days = dayNum(r.date) - dayNum(list[i - 1].date);
+    return {...r, days, rate:days > 0 ? r.liters / days : null};
+  });
+  const iv = rows.filter(r => r.days != null);
+  const totalDays = iv.reduce((a, r) => a + r.days, 0), totalL = iv.reduce((a, r) => a + r.liters, 0);
+  return {rows, rate:totalDays > 0 ? totalL / totalDays : null, totalL, totalDays, last:rows[rows.length - 1]};
+}
+
+function openN2() {
+  const dlg = showDlg(`<h2>N₂ refill log</h2>
+    <p class="note">Record each liquid nitrogen purchase. Usage is estimated from the liters added between refills (the tank is assumed to be topped up to about ${TANK_L}L).</p>
+    <div class="n2form">
+      <div><label for="n2_date">Purchase date *</label><input type="date" id="n2_date" value="${nowLocal().slice(0, 10)}"></div>
+      <div><label for="n2_l">Liters added *</label><input type="number" id="n2_l" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 40"></div>
+      <div class="full"><label for="n2_note">Note (optional)</label><input id="n2_note" placeholder="Supplier, invoice…" autocomplete="off"></div>
+    </div>
+    <p class="err" id="n2Err"></p>
+    <div class="actions"><button class="ok" id="n2Add">Save refill</button></div>
+    <div id="n2Sum"></div>
+    <div class="logwrap" style="max-height:38vh"><table class="logtbl"><thead><tr><th>Date</th><th class="num">Added (L)</th><th class="num">Days since previous</th><th class="num">Used (L/day)</th><th>By</th><th>Note</th><th></th></tr></thead><tbody id="n2Body"></tbody></table></div>`);
+  dlg.style.width = 'min(760px,96vw)';
+  $id('n2Add').onclick = async () => {
+    const date = $id('n2_date').value, liters = parseFloat($id('n2_l').value), err = $id('n2Err');
+    err.textContent = '';
+    if (!date) { err.textContent = 'Please choose the purchase date.'; return; }
+    if (!(liters > 0) || liters > 1000) { err.textContent = 'Please enter the liters added (a number above 0).'; $id('n2_l').focus(); return; }
+    if (!getUser()) { openLogin(openN2); return; }
+    const btn = $id('n2Add'); btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      await window.fbAddRefill({date, liters, note:$id('n2_note').value.trim(), by:getUser()});
+      $id('n2_l').value = ''; $id('n2_note').value = ''; toast('Refill saved.');
+    } catch (e) {
+      err.textContent = 'Could not save: ' + (e.message || 'check the Firestore rules for the "n2refills" collection.');
+    }
+    btn.disabled = false; btn.textContent = 'Save refill';
+  };
+  drawN2();
+}
+
+function drawN2() {
+  if (!$id('n2Body')) return;
+  const a = n2Analyze(), admin = isAdmin();
+  let sum = '';
+  if (a.rate) {
+    const today = nowLocal().slice(0, 10), since = Math.max(0, dayNum(today) - dayNum(a.last.date));
+    const est = Math.max(0, TANK_L - a.rate * since);
+    sum = `<div class="n2sum">
+      <div><small>Average use</small><b>${fmtL(a.rate)} L/day</b><small>≈ ${fmtL(a.rate * 7)} L/week</small></div>
+      <div><small>A full ${TANK_L}L tank lasts</small><b>≈ ${Math.round(TANK_L / a.rate)} days</b><small>${fmtL(a.totalL)} L used in ${a.totalDays} days</small></div>
+      <div><small>Last refill</small><b>${fmtDate(a.last.date)}</b><small>+${fmtL(a.last.liters)} L, ${since} day${since === 1 ? '' : 's'} ago</small></div>
+      <div><small>Estimated level now</small><b>≈ ${fmtL(est)} L</b><small>reaches ${WARN_L}L ≈ ${fmtDate(addDays(a.last.date, (TANK_L - WARN_L) / a.rate))}<br>empty ≈ ${fmtDate(addDays(a.last.date, TANK_L / a.rate))}</small></div>
+    </div>` + (est <= WARN_L ? `<div class="n2-notice warn-yellow">⚠️ Estimated level is about ${WARN_L}L or lower. Please plan a refill.</div>` : '') +
+      `<p class="note">Estimates assume the tank was about ${TANK_L}L full after the last refill.</p>`;
+  } else {
+    sum = `<p class="note">${a.rows.length ? 'Add at least one more refill to see usage statistics.' : 'No refills recorded yet. Start with the first fill.'}</p>`;
+  }
+  $id('n2Sum').innerHTML = sum;
+  $id('n2Body').innerHTML = a.rows.length ? [...a.rows].reverse().map((r, i, arr) => `<tr>
+      <td>${fmtDate(r.date)}</td><td class="num"><b>${fmtL(r.liters)}</b></td>
+      <td class="num">${r.days == null ? 'first fill' : r.days}</td>
+      <td class="num">${r.rate ? fmtL(r.rate) : '–'}</td>
+      <td>${esc(r.by) || '–'}</td><td style="white-space:normal">${esc(r.note) || ''}</td>
+      <td>${admin ? `<button type="button" class="linkbtn" data-del="${esc(r.id)}">Delete</button>` : ''}</td></tr>`).join('')
+    : '<tr><td colspan="7" class="note">–</td></tr>';
+  $id('n2Body').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
+    try { await window.fbDeleteRefill(b.dataset.del); toast('Refill deleted.'); }
+    catch (e) { toast('Could not delete: ' + (e.message || 'permission denied')); }
+  });
+}
+
 // Touch screens have no hover: tap the Rank / Floor crumb to open its menu (tap again to close)
 crumbs.addEventListener('click', e => {
   if (!matchMedia('(hover: none)').matches) return;
@@ -1676,6 +1769,12 @@ drawUser();
     }
   };
 
+  window.fbAddRefill = async (row) => {
+    const ts = Date.now();
+    await setDoc(doc(db, 'n2refills', `${ts}_${Math.random().toString(36).slice(2, 7)}`), {...row, _ts: ts});
+  };
+  window.fbDeleteRefill = async (id) => { await deleteDoc(doc(db, 'n2refills', id)); };
+
   window.fbSaveMember = async (email, name) => {
     const key = email.trim().toLowerCase();
     await setDoc(doc(db, 'members', key), { email: key, name: name.trim(), updatedAt: Date.now() });
@@ -1717,6 +1816,16 @@ drawUser();
     if (!location.hash || location.hash === '#/' || location.hash === '#') showHome();
   }, (err) => {
     console.error('Log sync error:', err);
+  });
+
+  // Real-time listener for N2 refills
+  onSnapshot(query(collection(db, 'n2refills'), orderBy('_ts', 'asc')), (snap) => {
+    const next = [];
+    snap.forEach(d => next.push({id: d.id, ...d.data()}));
+    n2List = next;
+    if ($id('dlg').open && $id('n2Body')) drawN2();
+  }, (err) => {
+    console.error('Refill sync error:', err);
   });
 
   // Real-time listener for member display names
