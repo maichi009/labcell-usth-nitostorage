@@ -737,6 +737,8 @@ function confirmRemove(code) {
     <label for="r_n2">Remaining N₂ level *</label>
     <select id="r_n2">${opts}</select>
     <div id="r_n2_notice"></div>
+    <label for="r_note">Note (optional)</label>
+    <input id="r_note" placeholder="Write any remarks about this removal…" autocomplete="off">
     <p class="err" id="dlgErr"></p>
     <div class="actions"><button class="del" id="bYes">Yes, remove</button><button id="bNo">Keep it</button></div>`);
   $id('r_n2').onchange = e => {
@@ -749,7 +751,7 @@ function confirmRemove(code) {
     const btn = $id('bYes'); btn.disabled = true; btn.textContent = 'Removing…';
     try {
       await window.fbDeleteCells([code]);
-      await addLog([logEntry('TAKE', code, s, getUser(), n2Level)]);
+      await addLog([logEntry('TAKE', code, s, getUser(), n2Level, $id('r_note').value.trim())]);
       $id('dlg').close(); toast('Cell removed.');
     } catch (err) {
       $id('dlgErr').textContent = 'Failed to remove: ' + (err.message || 'Check permissions.');
