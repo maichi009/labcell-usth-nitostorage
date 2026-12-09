@@ -1297,7 +1297,7 @@ async function addLog(rows) {
 }
 const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 const fmtDT = t => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(t || ''); return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}` : (t || '–'); };
-const logEntry = (action, code, s, by, n2_level = '') => ({time:nowLocal(), action, location_code:code, name:s.name, passage:s.passage || '', stored_by:s.stored_by || '', supervisor:s.supervisor || '', by, n2_level, note:s.notes || ''});
+const logEntry = (action, code, s, by, n2_level = '', extraNote = '') => ({time:nowLocal(), action, location_code:code, name:s.name, passage:s.passage || '', stored_by:s.stored_by || '', supervisor:s.supervisor || '', by, n2_level, note:[s.notes || '', extraNote ? 'Take-out: ' + extraNote : ''].filter(Boolean).join(' | ')});
 
 const LOG_COLS = ['Time', 'Action', 'Cell', 'Passage', 'Stored by', 'Supervisor', 'Location', 'By', 'N₂ level', 'Note'];
 const logRowOf = r => [fmtDT(r.time), r.action, r.name, fmtPassage(r.passage), r.stored_by || '', r.supervisor || '', r.location_code, r.by || '', r.n2_level || '', r.note ?? (byCode[r.location_code]?.name === r.name ? byCode[r.location_code].notes : '') ?? ''];
@@ -1513,6 +1513,7 @@ function updateTakeUI() {
 
 const N2_LEVELS = ['Full (40L)', 'Above 20L', '20L left', 'Below 20L', '10L left', 'Below 10L'];
 let selectedN2Level = '';
+let takeNote = '';   // optional free-text note typed in the take-out cart
 
 function renderN2Notice(val) {
   if (val === '10L left') {
@@ -1538,6 +1539,8 @@ function openCart() {
     <label for="c_n2">Remaining N₂ level *</label>
     <select id="c_n2">${opts}</select>
     <div id="c_n2_notice">${renderN2Notice(selectedN2Level)}</div>
+    <label for="c_note">Note (optional)</label>
+    <input id="c_note" placeholder="Write any remarks about this take-out…" autocomplete="off" value="${esc(takeNote)}">
     <p class="err" id="dlgErr"></p>
     <div class="actions"><button class="del" id="bCartTake" ${codes.length ? '' : 'disabled'}>Take out…</button><button id="bCartClear">Clear cart</button><button id="bCartClose">Keep selecting</button></div>`);
   dlg.style.width = 'min(640px,94vw)';
@@ -1547,6 +1550,7 @@ function openCart() {
     $id('c_n2_notice').innerHTML = renderN2Notice(selectedN2Level);
     if (selectedN2Level) $id('dlgErr').textContent = '';
   };
+  $id('c_note').oninput = e => { takeNote = e.target.value; };
   dlg.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { takeSel.delete(b.dataset.rm); updateTakeUI(); route(); openCart(); });
   $id('bCartClear').onclick = () => { takeSel.clear(); updateTakeUI(); route(); openCart(); };
   $id('bCartClose').onclick = () => dlg.close();
@@ -1554,15 +1558,15 @@ function openCart() {
   $id('bCartTake').onclick = () => {
     if (!getUser()) { $id('dlgErr').textContent = 'Please login first: "Taken by" is required.'; return; }
     if (!selectedN2Level) { $id('dlgErr').textContent = 'Please select the remaining N₂ level before taking out cells.'; $id('c_n2').focus(); return; }
-    confirmTake(codes, selectedN2Level);
+    confirmTake(codes, selectedN2Level, takeNote.trim());
   };
 }
 
-function confirmTake(codes, n2Level) {
+function confirmTake(codes, n2Level, note = '') {
   showDlg(`<h2>Confirm take out?</h2>
     <p>You are about to take out <b>${codes.length}</b> cell${codes.length > 1 ? 's' : ''}:</p>
     <div class="pk-sum" style="max-height:200px">${codes.map(c => { const s = byCode[c]; return `<div><b>${esc(s.name)}</b> · ${esc(fmtPassage(s.passage))} · ${esc(s.stored_by) || '–'} · <br><span class="where ${c.split('-')[0]}">${placeText(c)}</span> <small>${c}</small></div>`; }).join('')}</div>
-    <p>Time: <b id="c_now2"></b><br>Taken by: <b>${esc(getUser())}</b><br>Remaining N₂ level: <b>${esc(n2Level)}</b></p>
+    <p>Time: <b id="c_now2"></b><br>Taken by: <b>${esc(getUser())}</b><br>Remaining N₂ level: <b>${esc(n2Level)}</b>${note ? `<br>Note: <b>${esc(note)}</b>` : ''}</p>
     ${renderN2Notice(n2Level)}
     <p class="note">These positions become available again and the action is saved in the tracking log.</p>
     <div class="actions"><button class="del" id="bYesTake">Yes, take out</button><button id="bBackTake">Back</button></div>`);
@@ -1571,11 +1575,11 @@ function confirmTake(codes, n2Level) {
     const btn = $id('bYesTake'); btn.disabled = true; btn.textContent = 'Processing…';
     try {
       const by = getUser();
-      const rows = codes.map(c => logEntry('TAKE', c, byCode[c], by, n2Level));   // time = the moment you confirm
+      const rows = codes.map(c => logEntry('TAKE', c, byCode[c], by, n2Level, note));   // time = the moment you confirm
       await window.fbDeleteCells(codes);
       await addLog(rows);
       $id('dlg').close(); toast(`${rows.length} cell${rows.length > 1 ? 's' : ''} taken out.`);
-      takeMode = false; takeSel = new Set(); selectedN2Level = ''; updateTakeUI();
+      takeMode = false; takeSel = new Set(); selectedN2Level = ''; takeNote = ''; updateTakeUI();
     } catch (err) {
       toast('Error: ' + (err.message || 'Could not complete take out.'));
       btn.disabled = false; btn.textContent = 'Yes, take out';
