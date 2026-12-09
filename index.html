@@ -428,7 +428,7 @@ textarea::placeholder{color:#b9b4c4}
     <div class="toolbar">
       <button class="addstock t-coral" onclick="openStock()" title="Add Stock"><span class="tb-full">+ Add Stock</span><span class="tb-ico">+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="4" rx="1.2"/><path d="M9 6v12a3 3 0 0 0 6 0V6"/><line x1="9" y1="11" x2="12" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg></span></button>
       <button class="addstock t-sky" onclick="startTake()" title="Take out"><span class="tb-full">− Take out</span><span class="tb-ico">− <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="4" rx="1.2"/><path d="M9 6v12a3 3 0 0 0 6 0V6"/><line x1="9" y1="11" x2="12" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg></span></button>
-      <button class="addstock t-ice" onclick="openN2()" title="N₂ refill log"><span class="tb-full">N₂ refill</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7c3.3 4 6 7 6 10.3a6 6 0 0 1-12 0c0-3.3 2.7-6.3 6-10.3z"/></svg> N₂</span></button>
+      <button class="addstock t-ice" onclick="openN2()" title="N₂ log: level checks and refills"><span class="tb-full">N₂ log</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7c3.3 4 6 7 6 10.3a6 6 0 0 1-12 0c0-3.3 2.7-6.3 6-10.3z"/></svg> N₂</span></button>
       <button class="addstock t-lav" onclick="openLog()" title="Tracking log"><span class="tb-full">Tracking log</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg> Log</span></button>
       <button class="addstock t-mint" onclick="openStats()" title="Statistics"><span class="tb-full">Statistics</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Stats</span></button>
       <button class="addstock t-butter" id="btnImport" onclick="openImport()" title="Import data" hidden><span class="tb-full">Import data</span><span class="tb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Import</span></button>
@@ -1596,7 +1596,7 @@ const fmtTs = t => { if (!t) return '–'; const d = new Date(t), z = n => Strin
 
 // Liters added at a refill ≈ liters used since the previous refill, so usage rate = liters / days between refills
 function n2Analyze() {
-  const list = n2List.filter(r => r.date && r.liters > 0).sort((a, b) => a.date.localeCompare(b.date) || (a._ts || 0) - (b._ts || 0));
+  const list = n2List.filter(r => r.type !== 'check' && r.date && r.liters > 0).sort((a, b) => a.date.localeCompare(b.date) || (a._ts || 0) - (b._ts || 0));
   const rows = list.map((r, i) => {
     if (!i) return {...r, days:null, rate:null};
     const days = dayNum(r.date) - dayNum(list[i - 1].date);
@@ -1608,65 +1608,114 @@ function n2Analyze() {
 }
 
 function openN2() {
-  const dlg = showDlg(`<h2>N₂ refill log</h2>
-    <p class="note">Record each liquid nitrogen purchase. Usage is estimated from the liters added between refills (the tank is assumed to be topped up to about ${TANK_L}L).</p>
-    <div class="n2form">
-      <div><label for="n2_date">Purchase date *</label><input type="date" id="n2_date" value="${nowLocal().slice(0, 10)}"></div>
-      <div><label for="n2_l">Liters added *</label><input type="number" id="n2_l" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 40"></div>
-      <div class="full"><label for="n2_note">Note (optional)</label><input id="n2_note" placeholder="Supplier, invoice…" autocomplete="off"></div>
+  let mode = 'check';   // 'check' = weekly level check, 'refill' = purchase
+  const lvOpts = '<option value="">-- Select N₂ level --</option>' + N2_LEVELS.map(lv => `<option value="${esc(lv)}">${esc(lv)}</option>`).join('');
+  const dlg = showDlg(`<h2>N₂ log</h2>
+    <div class="actions" style="margin-top:0">
+      <button type="button" id="n2tabC" class="ok">Check level</button>
+      <button type="button" id="n2tabR">Add refill</button>
     </div>
+    <p class="note" id="n2Hint"></p>
+    <div class="n2form">
+      <div><label for="n2_date" id="n2_dlab">Date *</label><input type="date" id="n2_date" value="${nowLocal().slice(0, 10)}"></div>
+      <div id="n2_wc"><label for="n2_lv">Current N₂ level *</label><select id="n2_lv">${lvOpts}</select></div>
+      <div id="n2_wr" hidden><label for="n2_l">Liters added *</label><input type="number" id="n2_l" min="0" step="0.5" inputmode="decimal" placeholder="e.g. 40"></div>
+      <div class="full"><label for="n2_note">Note (optional)</label><input id="n2_note" placeholder="Supplier, invoice, remarks…" autocomplete="off"></div>
+    </div>
+    <div id="n2_notice"></div>
     <p class="err" id="n2Err"></p>
-    <div class="actions"><button class="ok" id="n2Add">Save refill</button></div>
+    <div class="actions"><button class="ok" id="n2Add">Save level check</button></div>
     <div id="n2Sum"></div>
-    <div class="logwrap" style="max-height:38vh"><table class="logtbl"><thead><tr><th>Date</th><th class="num">Added (L)</th><th class="num">Days since previous</th><th class="num">Used (L/day)</th><th>By</th><th>Entered at</th><th>Note</th><th></th></tr></thead><tbody id="n2Body"></tbody></table></div>`);
+    <div class="logwrap" style="max-height:38vh"><table class="logtbl"><thead><tr><th>Date</th><th>Type</th><th>Detail</th><th>By</th><th>Entered at</th><th>Note</th><th></th></tr></thead><tbody id="n2Body"></tbody></table></div>`);
   dlg.style.width = 'min(760px,96vw)';
+  const setMode = m => {
+    mode = m;
+    $id('n2tabC').className = m === 'check' ? 'ok' : '';
+    $id('n2tabR').className = m === 'refill' ? 'ok' : '';
+    $id('n2_wc').hidden = m !== 'check';
+    $id('n2_wr').hidden = m !== 'refill';
+    $id('n2_dlab').textContent = m === 'check' ? 'Check date *' : 'Purchase date *';
+    $id('n2Add').textContent = m === 'check' ? 'Save level check' : 'Save refill';
+    $id('n2Hint').textContent = m === 'check'
+      ? 'Record the N₂ level whenever you check the tank (e.g. once a week), even if nobody took a cell out.'
+      : `Record each liquid nitrogen purchase. Usage is estimated from the liters added between refills (the tank is assumed to be topped up to about ${TANK_L}L).`;
+    $id('n2_notice').innerHTML = m === 'check' ? renderN2Notice($id('n2_lv').value) : '';
+    $id('n2Err').textContent = '';
+  };
+  $id('n2tabC').onclick = () => setMode('check');
+  $id('n2tabR').onclick = () => setMode('refill');
+  $id('n2_lv').onchange = () => { $id('n2_notice').innerHTML = renderN2Notice($id('n2_lv').value); $id('n2Err').textContent = ''; };
   $id('n2Add').onclick = async () => {
-    const date = $id('n2_date').value, liters = parseFloat($id('n2_l').value), err = $id('n2Err');
+    const date = $id('n2_date').value, err = $id('n2Err'), note = $id('n2_note').value.trim();
     err.textContent = '';
-    if (!date) { err.textContent = 'Please choose the purchase date.'; return; }
-    if (!(liters > 0) || liters > 1000) { err.textContent = 'Please enter the liters added (a number above 0).'; $id('n2_l').focus(); return; }
+    if (!date) { err.textContent = 'Please choose the date.'; return; }
+    let row;
+    if (mode === 'check') {
+      const level = $id('n2_lv').value;
+      if (!level) { err.textContent = 'Please select the current N₂ level.'; $id('n2_lv').focus(); return; }
+      row = {type:'check', date, level, note};
+    } else {
+      const liters = parseFloat($id('n2_l').value);
+      if (!(liters > 0) || liters > 1000) { err.textContent = 'Please enter the liters added (a number above 0).'; $id('n2_l').focus(); return; }
+      row = {type:'refill', date, liters, note};
+    }
     if (!getUser()) { openLogin(openN2); return; }
-    const btn = $id('n2Add'); btn.disabled = true; btn.textContent = 'Saving…';
+    const btn = $id('n2Add'), label = btn.textContent; btn.disabled = true; btn.textContent = 'Saving…';
     try {
-      await window.fbAddRefill({date, liters, note:$id('n2_note').value.trim(), by:getUser()});
-      $id('n2_l').value = ''; $id('n2_note').value = ''; toast('Refill saved.');
+      await window.fbAddRefill({...row, by:getUser()});
+      $id('n2_l').value = ''; $id('n2_note').value = ''; $id('n2_lv').value = ''; $id('n2_notice').innerHTML = '';
+      toast(mode === 'check' ? 'Level check saved.' : 'Refill saved.');
     } catch (e) {
       err.textContent = 'Could not save: ' + (e.message || 'check the Firestore rules for the "n2refills" collection.');
     }
-    btn.disabled = false; btn.textContent = 'Save refill';
+    btn.disabled = false; btn.textContent = label;
   };
+  setMode('check');
   drawN2();
 }
 
 function drawN2() {
   if (!$id('n2Body')) return;
-  const a = n2Analyze(), admin = isAdmin();
-  let sum = '';
+  const a = n2Analyze(), admin = isAdmin(), today = nowLocal().slice(0, 10);
+  const checks = n2List.filter(r => r.type === 'check' && r.date).sort((x, y) => x.date.localeCompare(y.date) || (x._ts || 0) - (y._ts || 0));
+  const lastC = checks[checks.length - 1];
+  let sum = '<div class="n2sum">';
+  // weekly check status
+  if (lastC) {
+    const d = Math.max(0, dayNum(today) - dayNum(lastC.date));
+    sum += `<div><small>Last level check</small><b>${esc(lastC.level)}</b><small>${fmtDate(lastC.date)} · ${d} day${d === 1 ? '' : 's'} ago</small></div>`;
+  } else {
+    sum += `<div><small>Last level check</small><b>–</b><small>No check recorded yet</small></div>`;
+  }
   if (a.rate) {
-    const today = nowLocal().slice(0, 10), since = Math.max(0, dayNum(today) - dayNum(a.last.date));
+    const since = Math.max(0, dayNum(today) - dayNum(a.last.date));
     const est = Math.max(0, TANK_L - a.rate * since);
-    sum = `<div class="n2sum">
-      <div><small>Average use</small><b>${fmtL(a.rate)} L/day</b><small>≈ ${fmtL(a.rate * 7)} L/week</small></div>
+    sum += `<div><small>Average use</small><b>${fmtL(a.rate)} L/day</b><small>≈ ${fmtL(a.rate * 7)} L/week</small></div>
       <div><small>A full ${TANK_L}L tank lasts</small><b>≈ ${Math.round(TANK_L / a.rate)} days</b><small>${fmtL(a.totalL)} L used in ${a.totalDays} days</small></div>
       <div><small>Last refill</small><b>${fmtDate(a.last.date)}</b><small>+${fmtL(a.last.liters)} L, ${since} day${since === 1 ? '' : 's'} ago</small></div>
-      <div><small>Estimated level now</small><b>≈ ${fmtL(est)} L</b><small>reaches ${WARN_L}L ≈ ${fmtDate(addDays(a.last.date, (TANK_L - WARN_L) / a.rate))}<br>empty ≈ ${fmtDate(addDays(a.last.date, TANK_L / a.rate))}</small></div>
-    </div>` + (est <= WARN_L ? `<div class="n2-notice warn-yellow">⚠️ Estimated level is about ${WARN_L}L or lower. Please plan a refill.</div>` : '') +
-      `<p class="note">Estimates assume the tank was about ${TANK_L}L full after the last refill.</p>`;
-  } else {
-    sum = `<p class="note">${a.rows.length ? 'Add at least one more refill to see usage statistics.' : 'No refills recorded yet. Start with the first fill.'}</p>`;
+      <div><small>Estimated level now</small><b>≈ ${fmtL(est)} L</b><small>reaches ${WARN_L}L ≈ ${fmtDate(addDays(a.last.date, (TANK_L - WARN_L) / a.rate))}<br>empty ≈ ${fmtDate(addDays(a.last.date, TANK_L / a.rate))}</small></div>`;
   }
+  sum += '</div>';
+  if (lastC) sum += renderN2Notice(lastC.level);
+  if (!lastC || dayNum(today) - dayNum(lastC.date) > 7) sum += `<div class="n2-notice warn-yellow">⏰ Weekly check due: ${lastC ? 'the last level check was more than 7 days ago.' : 'no level check has been recorded yet.'}</div>`;
+  if (a.rate && Math.max(0, TANK_L - a.rate * Math.max(0, dayNum(today) - dayNum(a.last.date))) <= WARN_L) sum += `<div class="n2-notice warn-yellow">⚠️ Estimated level from refills is about ${WARN_L}L or lower. Please plan a refill.</div>`;
+  sum += a.rate ? `<p class="note">Refill estimates assume the tank was about ${TANK_L}L full after the last refill.</p>`
+                : `<p class="note">${a.rows.length ? 'Add at least one more refill to see usage statistics.' : 'No refills recorded yet. Start with the first fill.'}</p>`;
   $id('n2Sum').innerHTML = sum;
-  $id('n2Body').innerHTML = a.rows.length ? [...a.rows].reverse().map((r, i, arr) => `<tr>
-      <td>${fmtDate(r.date)}</td><td class="num"><b>${fmtL(r.liters)}</b></td>
-      <td class="num">${r.days == null ? 'first fill' : r.days}</td>
-      <td class="num">${r.rate ? fmtL(r.rate) : '–'}</td>
+
+  const items = [...a.rows.map(r => ({...r, kind:'refill'})), ...checks.map(r => ({...r, kind:'check'}))]
+    .sort((x, y) => y.date.localeCompare(x.date) || (y._ts || 0) - (x._ts || 0));
+  $id('n2Body').innerHTML = items.length ? items.map(r => {
+    const detail = r.kind === 'check' ? `<b>${esc(r.level)}</b>`
+      : `<b>+${fmtL(r.liters)} L</b> <small>${r.days == null ? '(first fill)' : `(${r.days} day${r.days === 1 ? '' : 's'}${r.rate ? ', ' + fmtL(r.rate) + ' L/day' : ''})`}</small>`;
+    return `<tr><td>${fmtDate(r.date)}</td><td>${r.kind === 'check' ? 'Level check' : 'Refill'}</td><td>${detail}</td>
       <td>${esc(r.by) || '–'}</td><td>${fmtTs(r._ts)}</td><td style="white-space:normal">${esc(r.note) || ''}</td>
-      <td>${admin ? `<button type="button" class="linkbtn" data-del="${esc(r.id)}">Delete</button>` : ''}</td></tr>`).join('')
-    : '<tr><td colspan="8" class="note">–</td></tr>';
+      <td>${admin ? `<button type="button" class="linkbtn" data-del="${esc(r.id)}">Delete</button>` : ''}</td></tr>`;
+  }).join('') : '<tr><td colspan="7" class="note">–</td></tr>';
   $id('n2Body').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-    if (!isAdmin()) { toast('Only admin can delete refill records.'); drawN2(); return; }
+    if (!isAdmin()) { toast('Only admin can delete records.'); drawN2(); return; }
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Sure?'; setTimeout(() => { b.dataset.sure = ''; b.textContent = 'Delete'; }, 3000); return; }
-    try { await window.fbDeleteRefill(b.dataset.del); toast('Refill deleted.'); }
+    try { await window.fbDeleteRefill(b.dataset.del); toast('Record deleted.'); }
     catch (e) { toast('Could not delete: ' + (e.message || 'permission denied')); }
   });
 }
